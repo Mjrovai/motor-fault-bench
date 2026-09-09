@@ -42,6 +42,11 @@ a{color:var(--accent)}
 .head{border-bottom:1px solid var(--line);background:var(--surface)}
 .head-in{max-width:1280px;margin:0 auto;padding:22px 24px 18px;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
 .head .lede{color:var(--ink-2);margin:6px 0 0;max-width:62ch}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.links a{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:4px;font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;background:var(--ground)}
+.links a.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.links a:hover{border-color:var(--accent)}
+.links svg{width:14px;height:14px;fill:currentColor}
 .plate{display:grid;grid-template-columns:repeat(4,auto);gap:4px 22px;font-size:12px;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--ground)}
 .plate div{display:flex;flex-direction:column}
 .plate .k{color:var(--ink-3);font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase}
@@ -213,6 +218,11 @@ details[open] summary::before{transform:rotate(45deg)}
       <div class="eyebrow">Fault diagnosis simulator · three-phase asynchronous motor · MLP classifier</div>
       <h1>Motor Fault Bench</h1>
       <p class="lede">Synthesize the eight channels of the MCC5-THU test rig for any of 22 fault conditions, at any speed and load, and watch a small neural network diagnose the window in real time. Signals are synthetic, built from the paper's specifications.</p>
+      <nav class="links" aria-label="Project links">
+        <a class="primary" href="https://github.com/Mjrovai/motor-fault-bench"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Source code and README on GitHub</a>
+        <a href="https://doi.org/10.1016/j.dib.2026.112583">Paper: Chen et al., Data in Brief 65 (2026)</a>
+        <a href="https://data.mendeley.com/datasets/6s3dggj9mw/1">Original dataset (Mendeley Data)</a>
+      </nav>
     </div>
     <div class="plate" aria-label="Test rig nameplate">
       <div><span class="k">Motor</span><span class="v">QABP-90L2 · 2.2 kW</span></div>
@@ -366,7 +376,7 @@ details[open] summary::before{transform:rotate(45deg)}
       </div>
       <p><strong>The signals are synthetic.</strong> They reproduce the acquisition layout and fault catalog of the dataset described in Chen, Liu, Li, Zou, He, and Zhou, <a href="https://doi.org/10.1016/j.dib.2026.112583">“Multi-mode fault diagnosis datasets of three-phase asynchronous motor under variable working conditions,”</a> Data in Brief 65 (2026), with textbook fault signatures: bearing impulses at BPFO, BPFI, and 2×BSF, broken-bar sidebands at fe(1 ± 2s), unbalanced magnetic pull at 2fe, negative-sequence current for winding shorts and voltage unbalance. The real dataset (9.5 GB, Mendeley Data) shares the same 9-column CSV layout, so the same feature extractor can be pointed at it.</p>
       <p>The classifier is a multi-layer perceptron trained in PyTorch on 54 order-tracked features. Every spectral feature is read at a multiple of the measured shaft or supply frequency, which is what lets one model work from 200 to 3000 rpm. Confusions you will see most often mirror the evaluation report: light versus high severity of the same fault, and light bearing defects at low speed drifting toward “healthy.”</p>
-      <p>Code, training scripts, and the paper-based fault catalog are in the project repository. Built by Marcelo Rovai with Claude Fable 5.1 (Anthropic), which generated the simulator, model, and this page under his direction.</p>
+      <p>Code, training scripts, the MCU budget script, and the paper-based fault catalog are in the <a href="https://github.com/Mjrovai/motor-fault-bench">motor-fault-bench repository on GitHub</a>. Built by Marcelo Rovai with Claude Fable 5.1 (Anthropic), which generated the simulator, model, and this page under his direction.</p>
     </section>
   </main>
 </div>

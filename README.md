@@ -1,6 +1,8 @@
 # Motor Fault Bench
 
-**Live demo:** https://mjrovai.github.io/motor-fault-bench/demo/
+[![Open the live demo](https://img.shields.io/badge/%E2%96%B6%20Open%20the%20live%20demo-0A7FB0?style=for-the-badge&logoColor=white)](https://mjrovai.github.io/motor-fault-bench/demo/)
+
+**Live demo:** [mjrovai.github.io/motor-fault-bench/demo](https://mjrovai.github.io/motor-fault-bench/demo/) (runs entirely in the browser, nothing to install)
 
 A fault-detection simulator for a three-phase asynchronous (induction) motor, with a
 multi-layer perceptron (MLP) classifier trained on synthetic signals that follow the
