@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+data/*.npz
+tests/vectors/
+.DS_Store
+*.pdf

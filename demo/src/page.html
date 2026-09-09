@@ -1,0 +1,893 @@
+<title>Motor Fault Bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --ground:#F3F5F7; --surface:#FFFFFF; --surface-2:#E9EDF1; --ink:#16202A; --ink-2:#5B6774; --ink-3:#8A96A3;
+  --line:#D5DBE1; --line-2:#E6EAEE; --accent:#0A7FB0; --accent-ink:#FFFFFF; --accent-soft:#E1F0F7;
+  --s1:#0A7FB0; --s2:#C2571A; --s3:#6B4FBB;
+  --good:#1E7F4F; --good-soft:#E3F3EA; --warn:#B5730A; --warn-soft:#FBF0DC; --crit:#B42E2E; --crit-soft:#F9E3E3;
+  --grid:#EDF0F3; --focus:#0A7FB0;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#151A20; --surface:#1D242C; --surface-2:#232C36; --ink:#E6EBF0; --ink-2:#98A4B0; --ink-3:#6F7C89;
+    --line:#2E3843; --line-2:#28313B; --accent:#2FA0C4; --accent-ink:#0E1319; --accent-soft:#1B3441;
+    --s1:#2FA0C4; --s2:#D9773B; --s3:#9078E8;
+    --good:#4CC38A; --good-soft:#1B3A2B; --warn:#E0A43A; --warn-soft:#3B3220; --crit:#E8646A; --crit-soft:#3F2426;
+    --grid:#222B34; --focus:#2FA0C4;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#151A20; --surface:#1D242C; --surface-2:#232C36; --ink:#E6EBF0; --ink-2:#98A4B0; --ink-3:#6F7C89;
+  --line:#2E3843; --line-2:#28313B; --accent:#2FA0C4; --accent-ink:#0E1319; --accent-soft:#1B3441;
+  --s1:#2FA0C4; --s2:#D9773B; --s3:#9078E8;
+  --good:#4CC38A; --good-soft:#1B3A2B; --warn:#E0A43A; --warn-soft:#3B3220; --crit:#E8646A; --crit-soft:#3F2426;
+  --grid:#222B34; --focus:#2FA0C4;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;font-weight:600;margin:0;text-wrap:balance;letter-spacing:-0.005em}
+h1{font-size:28px;line-height:1.1}
+h2{font-size:17px;line-height:1.2}
+.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* header as a nameplate */
+.head{border-bottom:1px solid var(--line);background:var(--surface)}
+.head-in{max-width:1280px;margin:0 auto;padding:22px 24px 18px;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
+.head .lede{color:var(--ink-2);margin:6px 0 0;max-width:62ch}
+.plate{display:grid;grid-template-columns:repeat(4,auto);gap:4px 22px;font-size:12px;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--ground)}
+.plate div{display:flex;flex-direction:column}
+.plate .k{color:var(--ink-3);font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase}
+.plate .v{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;color:var(--ink)}
+
+.wrap{max-width:1280px;margin:0 auto;padding:20px 24px 48px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}.controls{position:static}}
+
+/* controls */
+.controls{position:sticky;top:16px;display:flex;flex-direction:column;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12.5px;font-weight:500;color:var(--ink-2)}
+.field .row{display:flex;justify-content:space-between;align-items:baseline}
+.field output{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink)}
+select,button{font:inherit;color:var(--ink)}
+select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--ground)}
+input[type=range]{width:100%;accent-color:var(--accent);margin:2px 0}
+.btn{padding:9px 12px;border-radius:4px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font-weight:500;font-size:14px}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn-row{display:flex;gap:8px}
+.btn-row .btn{flex:1}
+.hint{font-size:12.5px;color:var(--ink-2);margin:0}
+.divider{height:1px;background:var(--line-2)}
+.desc{font-size:13px;color:var(--ink-2);margin:0;line-height:1.45}
+
+
+/* custom picker (native <select> popups do not open inside some sandboxed iframes) */
+.picker{position:relative}
+.picker-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--ground);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.picker-btn::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--ink-2);border-bottom:1.5px solid var(--ink-2);transform:rotate(45deg);flex:none;margin-top:-3px}
+.picker-btn[aria-expanded="true"]::after{transform:rotate(-135deg);margin-top:3px}
+.picker-btn:disabled{opacity:.5;cursor:default}
+.picker-list{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);max-height:340px;overflow-y:auto;margin:0;padding:4px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.picker-list[hidden]{display:none}
+.picker-list .grp{padding:8px 8px 3px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.picker-list [role=option]{padding:6px 8px;border-radius:3px;cursor:pointer;font-size:14px;color:var(--ink)}
+.picker-list [role=option]:hover,.picker-list [role=option].active{background:var(--accent-soft)}
+.picker-list [role=option][aria-selected="true"]{font-weight:600;color:var(--accent)}
+
+/* main column */
+.main{display:flex;flex-direction:column;gap:20px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.panel-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.panel-h .sub{font-size:12.5px;color:var(--ink-2)}
+
+/* diagnosis */
+.diag{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 28px}
+@media (max-width:720px){.diag{grid-template-columns:1fr}}
+.verdict{display:flex;flex-direction:column;gap:10px}
+.verdict .pred{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;font-weight:600;font-size:30px;line-height:1.05;letter-spacing:-0.01em}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 9px;border-radius:999px;border:1px solid transparent}
+.chip.good{background:var(--good-soft);color:var(--good)}
+.chip.crit{background:var(--crit-soft);color:var(--crit)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.chip.neutral{background:var(--surface-2);color:var(--ink-2)}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:13px;color:var(--ink-2)}
+.kv b{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500}
+.probs{display:flex;flex-direction:column;gap:6px}
+.prob{display:grid;grid-template-columns:minmax(150px,48%) 1fr 48px;gap:10px;align-items:center;font-size:13px}
+.prob .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.prob .bar{height:8px;background:var(--surface-2);border-radius:2px;overflow:hidden}
+.prob .bar i{display:block;height:100%;background:var(--accent);border-radius:2px;transition:width .25s ease}
+.prob.true .bar i{background:var(--good)}
+.prob .pc{text-align:right;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+@media (prefers-reduced-motion: reduce){.prob .bar i{transition:none}}
+
+/* charts */
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px 18px}
+.chart{display:flex;flex-direction:column;gap:6px;min-width:0}
+.chart-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.chart-h h3{font-size:13px;font-weight:600;font-family:"IBM Plex Sans",sans-serif}
+.chart-h .unit{font-size:11.5px;color:var(--ink-3)}
+.legend{display:flex;gap:12px;font-size:11.5px;color:var(--ink-2);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:14px;height:2px;background:var(--s1);display:inline-block}
+.legend .m2 i{background:var(--s2)}.legend .m3 i{background:var(--s3)}
+canvas{width:100%;display:block;border-radius:3px;background:var(--surface)}
+.canvas-wrap{position:relative}
+.tip{position:absolute;pointer-events:none;font:11.5px "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;background:var(--ink);color:var(--ground);padding:3px 7px;border-radius:3px;white-space:nowrap;transform:translate(-50%,-130%);display:none}
+
+/* timeline */
+.timeline .note{font-size:12.5px;color:var(--ink-2)}
+
+/* features table */
+details summary{cursor:pointer;font-weight:500;color:var(--ink-2);font-size:13.5px;list-style:none;display:flex;align-items:center;gap:8px}
+details summary::before{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+details[open] summary::before{transform:rotate(45deg)}
+.ftable{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px}
+.ftable th{text-align:left;font-weight:500;color:var(--ink-2);padding:6px 8px;border-bottom:1px solid var(--line);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
+.ftable td{padding:4px 8px;border-bottom:1px solid var(--line-2);font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ftable td.n{font-family:"IBM Plex Sans",sans-serif;color:var(--ink)}
+.ftable td.g{color:var(--ink-3);font-family:"IBM Plex Sans",sans-serif}
+.zbar{position:relative;height:8px;width:140px;background:var(--surface-2);border-radius:2px}
+.zbar::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--line)}
+.zbar i{position:absolute;top:0;bottom:0;background:var(--accent);opacity:.9;border-radius:2px}
+.table-scroll{overflow-x:auto}
+
+
+/* test rig figure */
+.rig figure{margin:0}
+.rig svg{max-width:100%;height:auto;display:block;color:var(--ink)}
+.rig .body{fill:var(--surface-2);stroke:var(--ink-2)}
+.rig .metal{fill:var(--surface);stroke:var(--ink-2)}
+.rig .stator{fill:url(#rig-hatch);stroke:var(--ink-2)}
+.rig .shaft{stroke:var(--ink-2)}
+.rig .wire{stroke:var(--ink-2)}
+.rig .cable{stroke:var(--ink-3)}
+.rig .bars{stroke:var(--ink-3)}
+.rig .dot{fill:var(--ink-2)}
+.rig .sensor{fill:var(--accent-soft);stroke:var(--accent)}
+.rig .beam{stroke:var(--accent)}.rig .mark{fill:var(--accent)}
+.rig .lbl{fill:var(--ink-2)}.rig .lbl2{fill:var(--ink-3)}.rig .lbl-s{fill:var(--accent)}
+.rig text[font-weight="600"]{fill:var(--ink)}
+.rig [data-info]{cursor:pointer;outline:none}
+.rig [data-info]:hover .body,.rig [data-info]:hover .metal,.rig [data-info]:focus-visible .body,.rig [data-info]:focus-visible .metal{stroke:var(--accent);stroke-width:2}
+.rig .hot .body,.rig .hot .metal,.rig .hot .stator,.rig .hot.metal,.rig .hot.body{fill:var(--crit-soft)!important;stroke:var(--crit)!important;stroke-width:2.2!important}
+.rig .hot .shaft,.rig .hot.shaft,.rig .hot .bars,.rig .hot.bars{stroke:var(--crit)!important}
+.rig .hot .dot,.rig .hot.dot{fill:var(--crit)!important}
+.rig .hot{animation:rigPulse 1.6s ease-in-out infinite}
+@keyframes rigPulse{0%,100%{opacity:1}50%{opacity:.55}}
+@media (prefers-reduced-motion: reduce){.rig .hot{animation:none}}
+.rig figcaption{display:flex;gap:10px;align-items:baseline;margin-top:8px;font-size:13px;color:var(--ink-2);min-height:1.6em}
+.rig figcaption .tag{flex:none;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.rig figcaption.fault .tag{color:var(--crit)}
+
+
+/* neural network panel */
+.net-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.hp{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 18px;font-size:13px}
+.hp div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line-2);padding:4px 0}
+.hp span{color:var(--ink-2)}.hp b{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-weight:500;color:var(--ink);text-align:right}
+.curves{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px 18px}
+.net-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-2);margin-top:4px}
+.net-legend i{display:inline-block;width:12px;height:8px;border-radius:2px;vertical-align:middle;margin-right:5px}
+
+/* MCU panel */
+.mcu-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 18px;margin-bottom:14px}
+.mcu-controls .field label{font-size:12.5px;font-weight:500;color:var(--ink-2)}
+.mcu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px 22px}
+.mcu-grid h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-family:"IBM Plex Sans",sans-serif;font-weight:500;margin:0 0 6px}
+.mtable{width:100%;border-collapse:collapse;font-size:13px}
+.mtable td{padding:5px 0;border-bottom:1px solid var(--line-2);color:var(--ink-2)}
+.mtable td:last-child{text-align:right;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.mtable tr.total td{font-weight:600;color:var(--ink)}
+.budget{margin-top:10px}
+.budget .bar{position:relative;height:10px;background:var(--surface-2);border-radius:2px;overflow:hidden}
+.budget .bar i{position:absolute;top:0;bottom:0;left:0;border-radius:2px}
+.budget .cap{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-2);margin-top:3px}
+.budget .bar i.ok{background:var(--good)}.budget .bar i.warn{background:var(--warn)}.budget .bar i.crit{background:var(--crit)}
+.mcu-note{font-size:12.5px;color:var(--ink-2);margin:12px 0 0;max-width:80ch}
+
+/* about */
+.about{max-width:68ch;color:var(--ink-2);font-size:14px}
+.about p{margin:0 0 10px}
+.about strong{color:var(--ink)}
+.stat-row{display:flex;gap:26px;flex-wrap:wrap;margin:6px 0 14px}
+.stat{display:flex;flex-direction:column}
+.stat .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.stat .v{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-size:18px;color:var(--ink)}
+</style>
+<!-- /head -->
+<header class="head">
+  <div class="head-in">
+    <div>
+      <div class="eyebrow">Fault diagnosis simulator · three-phase asynchronous motor · MLP classifier</div>
+      <h1>Motor Fault Bench</h1>
+      <p class="lede">Synthesize the eight channels of the MCC5-THU test rig for any of 22 fault conditions, at any speed and load, and watch a small neural network diagnose the window in real time. Signals are synthetic, built from the paper's specifications.</p>
+    </div>
+    <div class="plate" aria-label="Test rig nameplate">
+      <div><span class="k">Motor</span><span class="v">QABP-90L2 · 2.2 kW</span></div>
+      <div><span class="k">Pole pairs</span><span class="v">2</span></div>
+      <div><span class="k">Sampling</span><span class="v">12.8 kHz · 8 ch</span></div>
+      <div><span class="k">Window</span><span class="v">16 384 smp · 1.28 s</span></div>
+      <div><span class="k">Bearing</span><span class="v">SKF 6205-2Z C3</span></div>
+      <div><span class="k">BPFO / BPFI</span><span class="v">3.585 · 5.415 ×fr</span></div>
+      <div><span class="k">BSF / FTF</span><span class="v">2.357 · 0.398 ×fr</span></div>
+      <div><span class="k">Air gap</span><span class="v">0.5 mm</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <aside class="controls" aria-label="Test rig controls">
+    <div class="field">
+      <label id="faultLbl">Fault condition (ground truth)</label>
+      <div class="picker" id="fault"></div>
+      <p class="desc" id="faultDesc"></p>
+    </div>
+    <div class="field">
+      <div class="row"><label for="rpm">Shaft speed</label><output id="rpmOut" for="rpm">1500 rpm</output></div>
+      <input type="range" id="rpm" min="200" max="3000" step="10" value="1500">
+    </div>
+    <div class="field">
+      <div class="row"><label for="torque">Load torque</label><output id="torqueOut" for="torque">20 Nm</output></div>
+      <input type="range" id="torque" min="0" max="40" step="1" value="20">
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" id="resample" type="button">New sample</button>
+    </div>
+    <p class="hint">Each sample draws a new run: sensor gains, noise level, resonance frequency, and fault severity jitter change, the way one recording differs from the next.</p>
+    <div class="divider"></div>
+    <div class="field">
+      <label id="condLbl">Operating profile (Fig. 2 of the paper)</label>
+      <div class="picker" id="cond"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="play" type="button" aria-pressed="false">Run profile</button>
+      <button class="btn" id="stop" type="button" disabled>Reset</button>
+    </div>
+    <p class="hint">Plays the 90 s speed or torque profile window by window and logs each diagnosis on the timeline. Windows below 200 rpm are skipped, as there is nothing rotating to diagnose.</p>
+  </aside>
+
+  <main class="main">
+    <section class="panel rig" aria-labelledby="rigH">
+      <div class="panel-h"><h2 id="rigH">Test rig</h2><span class="sub">Fig. 1 of the paper, redrawn · hover or focus a component for its role · the part carrying the selected fault is highlighted</span></div>
+      <figure>
+        {{RIG_SVG}}
+        <figcaption id="rigInfo"><span class="tag" id="rigTag">Fault location</span><span id="rigText"></span></figcaption>
+      </figure>
+    </section>
+    <section class="panel" aria-labelledby="diagH">
+      <div class="panel-h"><h2 id="diagH">Diagnosis</h2><span class="sub" id="diagSub"></span></div>
+      <div class="diag">
+        <div class="verdict">
+          <div class="eyebrow">MLP prediction for this window</div>
+          <div class="pred" id="pred">—</div>
+          <div class="chips" id="chips"></div>
+          <div class="kv" id="kv"></div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px">Class probabilities · top 6</div>
+          <div class="probs" id="probs"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="scopeH">
+      <div class="panel-h"><h2 id="scopeH">Raw channels</h2><span class="sub">First 100 ms of the window, sensor volts converted to engineering units</span></div>
+      <div class="charts">
+        <div class="chart"><div class="chart-h"><h3>Key-phase and torque</h3><span class="unit">V · Nm</span></div>
+          <div class="legend"><span><i></i>key-phase (V)</span><span class="m2"><i></i>torque (Nm)</span></div>
+          <div class="canvas-wrap"><canvas id="cKey" height="150"></canvas></div></div>
+        <div class="chart"><div class="chart-h"><h3>Drive-end vibration</h3><span class="unit">g</span></div>
+          <div class="legend"><span><i></i>horizontal</span><span class="m2"><i></i>axial</span><span class="m3"><i></i>vertical</span></div>
+          <div class="canvas-wrap"><canvas id="cVib" height="150"></canvas></div></div>
+        <div class="chart"><div class="chart-h"><h3>Stator currents</h3><span class="unit">A</span></div>
+          <div class="legend"><span><i></i>phase A</span><span class="m2"><i></i>phase B</span><span class="m3"><i></i>phase C</span></div>
+          <div class="canvas-wrap"><canvas id="cCur" height="150"></canvas></div></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="specH">
+      <div class="panel-h"><h2 id="specH">Spectra with order-tracked fault markers</h2><span class="sub">Hover for frequency and amplitude · markers follow the measured fr and fe</span></div>
+      <div class="charts">
+        <div class="chart"><div class="chart-h"><h3>Vibration spectrum, horizontal</h3><span class="unit">g · 0–500 Hz</span></div>
+          <div class="canvas-wrap"><canvas id="cSpecVib" height="200"></canvas><div class="tip" id="tipSpecVib"></div></div></div>
+        <div class="chart"><div class="chart-h"><h3>Envelope spectrum, 2–6 kHz band</h3><span class="unit">g · 0–12 ×fr</span></div>
+          <div class="canvas-wrap"><canvas id="cEnv" height="200"></canvas><div class="tip" id="tipEnv"></div></div></div>
+        <div class="chart"><div class="chart-h"><h3>Current spectrum, phase average</h3><span class="unit">dB re 1 A · 0–8 ×fe</span></div>
+          <div class="canvas-wrap"><canvas id="cSpecCur" height="200"></canvas><div class="tip" id="tipSpecCur"></div></div></div>
+      </div>
+    </section>
+
+    <section class="panel timeline" aria-labelledby="tlH">
+      <div class="panel-h"><h2 id="tlH">Profile timeline</h2><span class="sub" id="tlSub">Press “Run profile” to play a full operating profile</span></div>
+      <div class="canvas-wrap"><canvas id="cTl" height="210"></canvas><div class="tip" id="tipTl"></div></div>
+      <div class="legend" style="margin-top:6px"><span><i></i>speed (rpm)</span><span class="m2"><i></i>torque (Nm)</span><span style="color:var(--good)">■ correct window</span><span style="color:var(--crit)">■ missed window</span><span style="color:var(--ink-3)">■ skipped (too slow)</span></div>
+    </section>
+
+    <section class="panel" aria-labelledby="netH">
+      <div class="panel-h"><h2 id="netH">Neural network</h2><span class="sub">Multi-layer perceptron, lit with the activations of the current window · hover a cell for its name and value</span></div>
+      <div class="net-grid">
+        <div class="canvas-wrap"><canvas id="cNet" height="330"></canvas><div class="tip" id="tipNet"></div></div>
+        <div class="net-legend"><span><i style="background:var(--s2)"></i>input below training mean</span><span><i style="background:var(--s1)"></i>input above mean / active unit / class probability</span><span><i style="background:var(--surface-2);border:1px solid var(--line)"></i>zero (ReLU off)</span><span>edges: the 150 strongest weights per layer, blue positive, copper negative</span></div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px">Training hyperparameters</div>
+          <div class="hp" id="hp"></div>
+        </div>
+        <div class="curves">
+          <div class="chart"><div class="chart-h"><h3>Training loss</h3><span class="unit">cross-entropy · per epoch</span></div><div class="canvas-wrap"><canvas id="cLoss" height="150"></canvas></div></div>
+          <div class="chart"><div class="chart-h"><h3>Validation accuracy</h3><span class="unit">% · per epoch</span></div><div class="canvas-wrap"><canvas id="cAcc" height="150"></canvas></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="mcuH">
+      <div class="panel-h"><h2 id="mcuH">On a microcontroller</h2><span class="sub">Memory and latency budget of features + MLP · analytic estimate, calibrate on the board</span></div>
+      <div class="mcu-controls">
+        <div class="field"><label id="mcuLbl">Target</label><div class="picker" id="mcuTarget"></div></div>
+        <div class="field"><label id="winLbl">Window length (what-if; the model was trained on 16 384)</label><div class="picker" id="mcuWindow"></div></div>
+      </div>
+      <div class="mcu-grid">
+        <div><h3>Model</h3><table class="mtable" id="mcuModel"></table></div>
+        <div><h3>RAM per window</h3><table class="mtable" id="mcuRam"></table>
+          <div class="budget"><div class="bar"><i id="ramBar"></i></div><div class="cap"><span id="ramCap"></span><span id="ramVerdict"></span></div></div></div>
+        <div><h3>Latency per window</h3><table class="mtable" id="mcuLat"></table>
+          <div class="budget"><div class="bar"><i id="latBar"></i></div><div class="cap"><span id="latCap"></span><span id="latVerdict"></span></div></div></div>
+      </div>
+      <p class="mcu-note" id="mcuNote"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="featH">
+      <details>
+        <summary id="featH">Feature vector fed to the MLP (54 values, standardized)</summary>
+        <div class="table-scroll">
+        <table class="ftable"><thead><tr><th>Feature</th><th>Raw value</th><th>Model input</th><th>z-score vs training set</th><th>Group</th></tr></thead><tbody id="ftBody"></tbody></table>
+        </div>
+      </details>
+    </section>
+
+    <section class="panel about" aria-labelledby="aboutH">
+      <h2 id="aboutH" style="margin-bottom:8px">About this simulator</h2>
+      <div class="stat-row">
+        <div class="stat"><span class="k">Architecture</span><span class="v">54 → 128 → 64 → 22</span></div>
+        <div class="stat"><span class="k">Test accuracy</span><span class="v" id="accTest">—</span></div>
+        <div class="stat"><span class="k">Split</span><span class="v">run-level</span></div>
+        <div class="stat"><span class="k">Training windows</span><span class="v">23 672</span></div>
+      </div>
+      <p><strong>The signals are synthetic.</strong> They reproduce the acquisition layout and fault catalog of the dataset described in Chen, Liu, Li, Zou, He, and Zhou, <a href="https://doi.org/10.1016/j.dib.2026.112583">“Multi-mode fault diagnosis datasets of three-phase asynchronous motor under variable working conditions,”</a> Data in Brief 65 (2026), with textbook fault signatures: bearing impulses at BPFO, BPFI, and 2×BSF, broken-bar sidebands at fe(1 ± 2s), unbalanced magnetic pull at 2fe, negative-sequence current for winding shorts and voltage unbalance. The real dataset (9.5 GB, Mendeley Data) shares the same 9-column CSV layout, so the same feature extractor can be pointed at it.</p>
+      <p>The classifier is a multi-layer perceptron trained in PyTorch on 54 order-tracked features. Every spectral feature is read at a multiple of the measured shaft or supply frequency, which is what lets one model work from 200 to 3000 rpm. Confusions you will see most often mirror the evaluation report: light versus high severity of the same fault, and light bearing defects at low speed drifting toward “healthy.”</p>
+      <p>Code, training scripts, and the paper-based fault catalog are in the project repository. Built by Marcelo Rovai with Claude Fable 5.1 (Anthropic), which generated the simulator, model, and this page under his direction.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+var MODEL = {{MODEL_JSON}};
+var MCU = {{TARGETS_JSON}};
+</script>
+<script>
+{{SYNTH_JS}}
+</script>
+<script>
+{{FEATURES_JS}}
+</script>
+<script>
+{{MLP_JS}}
+</script>
+<script>
+(function () {
+  "use strict";
+  var N = MotorFeatures.N, FS = MotorFeatures.FS, DF = MotorFeatures.DF;
+  var $ = function (id) { return document.getElementById(id); };
+  var GROUP_LABEL = { healthy: "Healthy", mechanical: "Mechanical", electrical: "Electrical", bearing: "Bearing", compound: "Compound" };
+  var PROFILE = [[0, 0], [0.111, 1], [0.333, 1], [0.389, 0.75], [0.611, 0.75], [0.667, 1], [0.889, 1], [1, 0]];
+  var CONDS = [];
+  ["torque_circulation", "speed_circulation"].forEach(function (fam) {
+    [20, 40].forEach(function (T) { [1000, 2000, 3000].forEach(function (rpm) {
+      CONDS.push({ key: fam + "_" + T + "Nm_" + rpm + "rpm", fam: fam, T: T, rpm: rpm,
+        label: (fam === "torque_circulation" ? "Constant " + rpm + " rpm, torque 0–" + T + " Nm" : "Constant " + T + " Nm, speed 0–" + rpm + " rpm") }); }); });
+  });
+  var state = { fault: 0, rpm: 1500, torque: 20, seed: 1, variation: null, playing: false, timer: null, tl: null, last: null };
+
+  // ---- controls -----------------------------------------------------------
+  // A small listbox picker: works where native <select> popups are blocked.
+  function makePicker(host, labelId, items, initial, onChange) {
+    // items: [{value, label, group}]
+    var btn = document.createElement("button"), list = document.createElement("ul"), value = initial, disabled = false;
+    btn.type = "button"; btn.className = "picker-btn"; btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-labelledby", labelId);
+    list.className = "picker-list"; list.setAttribute("role", "listbox"); list.hidden = true; list.tabIndex = -1;
+    var opts = [], lastGroup = null;
+    items.forEach(function (it) {
+      if (it.group && it.group !== lastGroup) { var g = document.createElement("li"); g.className = "grp"; g.textContent = it.group; list.appendChild(g); lastGroup = it.group; }
+      var li = document.createElement("li"); li.setAttribute("role", "option"); li.dataset.value = it.value; li.textContent = it.label; li.id = host.id + "-opt-" + it.value;
+      li.addEventListener("click", function () { choose(it.value); });
+      list.appendChild(li); opts.push(li);
+    });
+    host.appendChild(btn); host.appendChild(list);
+    function render() { opts.forEach(function (o) { o.setAttribute("aria-selected", o.dataset.value === String(value) ? "true" : "false"); });
+      var cur = items.filter(function (i) { return String(i.value) === String(value); })[0]; btn.textContent = cur ? cur.label : ""; }
+    function open() { if (disabled) return; list.hidden = false; btn.setAttribute("aria-expanded", "true"); var sel = opts.filter(function (o) { return o.getAttribute("aria-selected") === "true"; })[0]; setActive(sel || opts[0]); list.focus(); if (sel) sel.scrollIntoView({ block: "nearest" }); }
+    function close(focusBtn) { list.hidden = true; btn.setAttribute("aria-expanded", "false"); if (focusBtn) btn.focus(); }
+    function setActive(o) { opts.forEach(function (x) { x.classList.toggle("active", x === o); }); list.setAttribute("aria-activedescendant", o ? o.id : ""); if (o) o.scrollIntoView({ block: "nearest" }); }
+    function activeIndex() { return opts.findIndex(function (o) { return o.classList.contains("active"); }); }
+    function choose(v) { var changed = String(v) !== String(value); value = v; render(); close(true); if (changed) onChange(value); }
+    btn.addEventListener("click", function () { list.hidden ? open() : close(true); });
+    btn.addEventListener("keydown", function (e) { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(); } });
+    list.addEventListener("keydown", function (e) {
+      var i = activeIndex();
+      if (e.key === "ArrowDown") { e.preventDefault(); setActive(opts[Math.min(opts.length - 1, i + 1)]); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); setActive(opts[Math.max(0, i - 1)]); }
+      else if (e.key === "Home") { e.preventDefault(); setActive(opts[0]); }
+      else if (e.key === "End") { e.preventDefault(); setActive(opts[opts.length - 1]); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (i >= 0) choose(opts[i].dataset.value); }
+      else if (e.key === "Escape" || e.key === "Tab") { close(e.key === "Escape"); }
+    });
+    document.addEventListener("click", function (e) { if (!host.contains(e.target)) close(false); });
+    render();
+    return { get value() { return value; }, set value(v) { value = v; render(); },
+             set disabled(d) { disabled = d; btn.disabled = d; if (d) close(false); }, get disabled() { return disabled; } };
+  }
+  var faultItems = MODEL.class_names.map(function (k, i) { return { value: i, label: MODEL.class_labels[i], group: GROUP_LABEL[MODEL.class_groups[i]] || MODEL.class_groups[i] }; });
+  var selF = makePicker($("fault"), "faultLbl", faultItems, MODEL.class_names.indexOf("bearing_inner_H"), function (v) {
+    state.fault = +v; $("faultDesc").textContent = MODEL.class_descriptions[state.fault]; updateRig(); if (!state.playing) schedule();
+  });
+  state.fault = +selF.value;
+  var condItems = CONDS.map(function (c, i) { return { value: i, label: c.label, group: c.fam === "torque_circulation" ? "Constant speed, torque profile" : "Constant torque, speed profile" }; });
+  var selC = makePicker($("cond"), "condLbl", condItems, 9, function () { if (!state.tl) drawTimeline(); });
+
+  function fmtRpm() { $("rpmOut").value = state.rpm + " rpm"; }
+  function fmtT() { $("torqueOut").value = state.torque + " Nm"; }
+  var debounce = null;
+  function schedule() { if (debounce) clearTimeout(debounce); debounce = setTimeout(runWindow, 60); }
+  $("rpm").addEventListener("input", function (e) { state.rpm = +e.target.value; fmtRpm(); if (!state.playing) schedule(); });
+  $("torque").addEventListener("input", function (e) { state.torque = +e.target.value; fmtT(); if (!state.playing) schedule(); });
+  $("resample").addEventListener("click", function () { state.seed = (state.seed * 7919 + 13) % 2147483647; state.variation = MotorSynth.sampleVariation(MotorSynth.RNG(state.seed)); runWindow(); });
+  $("play").addEventListener("click", function () { if (state.playing) pause(); else play(); });
+  $("stop").addEventListener("click", resetProfile);
+  $("faultDesc").textContent = MODEL.class_descriptions[state.fault];
+
+
+  // ---- test rig figure ------------------------------------------------------
+  var RIG_MAP = { outer: ["f-bearing-de"], inner: ["f-bearing-de"], ball: ["f-bearing-de"], unbalance: ["f-mass"],
+                  bent: ["f-shaft"], static_ecc: ["f-endshield"], dynamic_ecc: ["f-rotor"], broken_bar: ["f-rotor-bars"],
+                  winding: ["f-stator", "f-winding-ctrl"], volt_unbal: ["f-supply"] };
+  var rigDefault = "";
+  function updateRig() {
+    var mech = MODEL.class_mech[state.fault], ids = {};
+    Object.keys(mech).forEach(function (m) { (RIG_MAP[m] || []).forEach(function (id) { ids[id] = true; }); });
+    document.querySelectorAll(".rig .hot").forEach(function (el) { el.classList.remove("hot"); });
+    Object.keys(ids).forEach(function (id) { var el = $(id); if (el) el.classList.add("hot"); });
+    var cap = $("rigInfo");
+    if (Object.keys(ids).length) { cap.classList.add("fault"); $("rigTag").textContent = "Fault location"; rigDefault = MODEL.class_labels[state.fault] + " — " + MODEL.class_descriptions[state.fault]; }
+    else { cap.classList.remove("fault"); $("rigTag").textContent = "Healthy"; rigDefault = "No fault introduced. Hover a component to see what it does."; }
+    $("rigText").textContent = rigDefault;
+  }
+  document.querySelectorAll(".rig [data-info]").forEach(function (el) {
+    function show() { $("rigTag").textContent = "Component"; $("rigInfo").classList.remove("fault"); $("rigText").textContent = el.getAttribute("data-info"); }
+    function hide() { updateRig(); }
+    el.addEventListener("mouseenter", show); el.addEventListener("focus", show);
+    el.addEventListener("mouseleave", hide); el.addEventListener("blur", hide);
+  });
+
+  // ---- theme-aware canvas helpers -------------------------------------------
+  function tok(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function setupCanvas(c) {
+    if (!c.dataset.h) c.dataset.h = c.getAttribute("height");
+    var dpr = window.devicePixelRatio || 1, w = c.clientWidth || 600, h = +c.dataset.h;
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); c.style.height = h + "px";
+    var ctx = c.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return { ctx: ctx, w: w, h: h };
+  }
+  function niceStep(range, target) {
+    var raw = range / target, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
+    return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
+  }
+  function fmtNum(v) { var a = Math.abs(v); return a >= 100 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : a >= 1 ? v.toFixed(2) : v.toFixed(3); }
+  function frame(ctx, w, h, pad, xr, yr, opts) {
+    opts = opts || {};
+    ctx.clearRect(0, 0, w, h);
+    ctx.font = "11px 'IBM Plex Mono', monospace";
+    var ink2 = tok("--ink-2"), grid = tok("--grid"), line = tok("--line");
+    var sx = function (x) { return pad.l + (x - xr[0]) / (xr[1] - xr[0]) * (w - pad.l - pad.r); };
+    var sy = function (y) { return h - pad.b - (y - yr[0]) / (yr[1] - yr[0]) * (h - pad.t - pad.b); };
+    ctx.strokeStyle = grid; ctx.lineWidth = 1; ctx.fillStyle = ink2; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    var ys = niceStep(yr[1] - yr[0], 4);
+    for (var y = Math.ceil(yr[0] / ys) * ys; y <= yr[1] + 1e-9; y += ys) {
+      ctx.beginPath(); ctx.moveTo(pad.l, sy(y)); ctx.lineTo(w - pad.r, sy(y)); ctx.stroke();
+      ctx.fillText(fmtNum(y), pad.l - 6, sy(y));
+    }
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    var xs = opts.xstep || niceStep(xr[1] - xr[0], 6);
+    for (var x = Math.ceil(xr[0] / xs) * xs; x <= xr[1] + 1e-9; x += xs) ctx.fillText(opts.xfmt ? opts.xfmt(x) : fmtNum(x), sx(x), h - pad.b + 5);
+    ctx.strokeStyle = line; ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, h - pad.b); ctx.lineTo(w - pad.r, h - pad.b); ctx.stroke();
+    if (opts.xlabel) { ctx.fillStyle = tok("--ink-3"); ctx.textAlign = "right"; ctx.fillText(opts.xlabel, w - pad.r, h - pad.b + 18); }
+    return { sx: sx, sy: sy };
+  }
+  function polyline(ctx, xs, ys, sx, sy, color, width) {
+    ctx.strokeStyle = color; ctx.lineWidth = width || 1.5; ctx.lineJoin = "round"; ctx.beginPath();
+    for (var i = 0; i < xs.length; i++) { var X = sx(xs[i]), Y = sy(ys[i]); if (i) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); }
+    ctx.stroke();
+  }
+  function markers(ctx, sx, list, top, bottom, xmax) {
+    // dashed guide per marker; labels that would collide drop to the next row
+    var placed = [];
+    list.slice().sort(function (a, b) { return a.f - b.f; }).forEach(function (m) {
+      if (m.f <= 0 || m.f > xmax) return;
+      var x = sx(m.f), color = tok(m.color || "--ink-3");
+      ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = color; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke(); ctx.restore();
+      ctx.font = "10.5px 'IBM Plex Mono', monospace"; ctx.textBaseline = "top";
+      var wlab = ctx.measureText(m.label).width + 6, align = m.align || "left";
+      var x0 = align === "right" ? x - wlab : x, row = 0;
+      placed.forEach(function (q) { if (q.row === row && x0 < q.x1 && x0 + wlab > q.x0) row++; });
+      placed.push({ row: row, x0: x0, x1: x0 + wlab });
+      ctx.fillStyle = color; ctx.textAlign = align;
+      ctx.fillText(m.label, x + (align === "right" ? -3 : 3), top + row * 12);
+    });
+  }
+
+  // ---- charts ---------------------------------------------------------------
+  var hover = {};
+  function attachHover(canvasId, tipId, getter) {
+    var c = $(canvasId), tip = $(tipId);
+    c.addEventListener("mousemove", function (e) {
+      var g = hover[canvasId]; if (!g) return;
+      var r = c.getBoundingClientRect(), x = e.clientX - r.left;
+      var f = g.xr[0] + (x - g.pad.l) / (g.w - g.pad.l - g.pad.r) * (g.xr[1] - g.xr[0]);
+      if (f < g.xr[0] || f > g.xr[1]) { tip.style.display = "none"; return; }
+      var txt = getter(f, g); if (!txt) { tip.style.display = "none"; return; }
+      tip.textContent = txt; tip.style.display = "block"; tip.style.left = x + "px"; tip.style.top = (g.pad.t + 22) + "px";
+    });
+    c.addEventListener("mouseleave", function () { tip.style.display = "none"; });
+  }
+  function specHover(specKey, unitFn) {
+    return function (f, g) { var s = g[specKey]; var k = Math.round(f / DF); if (k < 0 || k >= s.length) return null;
+      var best = k; for (var i = Math.max(1, k - 2); i <= Math.min(s.length - 1, k + 2); i++) if (s[i] > s[best]) best = i;
+      return (best * DF).toFixed(1) + " Hz · " + unitFn(s[best]); };
+  }
+  attachHover("cSpecVib", "tipSpecVib", specHover("spec", function (a) { return a.toFixed(4) + " g"; }));
+  attachHover("cEnv", "tipEnv", specHover("spec", function (a) { return a.toFixed(4) + " g"; }));
+  attachHover("cSpecCur", "tipSpecCur", specHover("spec", function (a) { return (20 * Math.log10(a + 1e-9)).toFixed(1) + " dB"; }));
+
+  function drawScope(id, series, colors, yLabelFmt, dual) {
+    var c = $(id), s = setupCanvas(c), n = Math.round(0.1 * FS), t = new Float64Array(n);
+    for (var i = 0; i < n; i++) t[i] = i / FS * 1000;
+    var pad = { l: 44, r: dual ? 44 : 10, t: 8, b: 22 };
+    var lo = Infinity, hi = -Infinity;
+    series.forEach(function (ch, j) { if (dual && j === 1) return; for (var i = 0; i < n; i++) { if (ch[i] < lo) lo = ch[i]; if (ch[i] > hi) hi = ch[i]; } });
+    var m = (hi - lo) * 0.1 || 1; lo -= m; hi += m;
+    var fr = frame(s.ctx, s.w, s.h, pad, [0, 100], [lo, hi], { xlabel: "ms" });
+    series.forEach(function (ch, j) {
+      if (dual && j === 1) {
+        var l2 = Infinity, h2 = -Infinity; for (var i = 0; i < n; i++) { if (ch[i] < l2) l2 = ch[i]; if (ch[i] > h2) h2 = ch[i]; }
+        var mm = (h2 - l2) * 0.5 || 1; l2 -= mm; h2 += mm;
+        var sy2 = function (y) { return s.h - pad.b - (y - l2) / (h2 - l2) * (s.h - pad.t - pad.b); };
+        s.ctx.fillStyle = tok("--s2"); s.ctx.textAlign = "left"; s.ctx.textBaseline = "middle"; s.ctx.font = "11px 'IBM Plex Mono', monospace";
+        s.ctx.fillText(fmtNum(h2), s.w - pad.r + 6, sy2(h2)); s.ctx.fillText(fmtNum(l2), s.w - pad.r + 6, sy2(l2));
+        polyline(s.ctx, t, ch.subarray(0, n), fr.sx, sy2, tok(colors[j]), 1.5); return;
+      }
+      polyline(s.ctx, t, ch.subarray(0, n), fr.sx, fr.sy, tok(colors[j]), 1.25);
+    });
+  }
+  function drawSpectrum(id, spec, xr, marks, opts) {
+    var c = $(id), s = setupCanvas(c), pad = { l: 48, r: 10, t: 30, b: 22 };
+    var k0 = Math.max(1, Math.floor(xr[0] / DF)), k1 = Math.min(spec.length - 1, Math.ceil(xr[1] / DF));
+    var xs = [], ys = [], mx = 0, mn = Infinity;
+    for (var k = k0; k <= k1; k++) { var v = opts.db ? 20 * Math.log10(spec[k] + 1e-9) : spec[k]; xs.push(k * DF); ys.push(v); if (v > mx) mx = v; if (v < mn) mn = v; }
+    var yr = opts.db ? [Math.max(mn, mx - 90), mx + 6] : [0, (mx || 1e-3) * 1.15];
+    var fr = frame(s.ctx, s.w, s.h, pad, xr, yr, { xlabel: "Hz" });
+    markers(s.ctx, fr.sx, marks, pad.t, s.h - pad.b, xr[1]);
+    polyline(s.ctx, xs, ys, fr.sx, fr.sy, tok(opts.color || "--s1"), 1.25);
+    hover[id] = { spec: spec, xr: xr, pad: pad, w: s.w };
+  }
+
+
+  // ---- neural network drawing ---------------------------------------------
+  var NET = { layers: [MODEL.mean.length].concat(MODEL.layers.map(function (l) { return l.W.length; })), edges: [], geom: null, acts: null };
+  MODEL.layers.forEach(function (l) {
+    var list = [];
+    for (var o = 0; o < l.W.length; o++) for (var i = 0; i < l.W[o].length; i++) list.push([i, o, l.W[o][i]]);
+    list.sort(function (a, b) { return Math.abs(b[2]) - Math.abs(a[2]); });
+    NET.edges.push(list.slice(0, 150));
+  });
+  var IN_GROUPS = [["operating point", 0, 4], ["vibration H", 4, 16], ["vibration A", 16, 28], ["vibration V", 28, 40], ["currents", 40, 50], ["torque", 50, 54]];
+  function mix(c1, c2, t) { return "color-mix(in srgb, " + c1 + " " + Math.round(t * 100) + "%, " + c2 + ")"; }
+  function drawNetwork(acts) {
+    var c = $("cNet"), s = setupCanvas(c), ctx = s.ctx, W = s.w, H = s.h;
+    ctx.clearRect(0, 0, W, H);
+    var top = 22, bottom = H - 26, cols = [0.16, 0.42, 0.62, 0.80].map(function (f) { return Math.round(f * W); });
+    var cellW = 14, geom = [];
+    NET.layers.forEach(function (n, li) {
+      var hgt = (bottom - top) / n, cells = [];
+      for (var i = 0; i < n; i++) cells.push({ x: cols[li] - cellW / 2, y: top + i * hgt, w: cellW, h: Math.max(1, hgt - (hgt > 4 ? 1 : 0)), cy: top + (i + 0.5) * hgt });
+      geom.push(cells);
+    });
+    var s1 = tok("--s1"), s2 = tok("--s2"), surf2 = tok("--surface-2"), line = tok("--line"), ink2 = tok("--ink-2"), ink3 = tok("--ink-3"), ink = tok("--ink");
+    // edges
+    NET.edges.forEach(function (list, li) {
+      var maxw = Math.abs(list[0][2]);
+      list.forEach(function (e) {
+        var a = geom[li][e[0]], b = geom[li + 1][e[1]];
+        ctx.strokeStyle = e[2] > 0 ? s1 : s2; ctx.globalAlpha = 0.05 + 0.22 * Math.abs(e[2]) / maxw; ctx.lineWidth = 0.7;
+        ctx.beginPath(); ctx.moveTo(a.x + cellW, a.cy); ctx.lineTo(b.x, b.cy); ctx.stroke();
+      });
+    });
+    ctx.globalAlpha = 1;
+    // cells
+    geom.forEach(function (cells, li) {
+      var a = acts ? acts[li] : null, n = cells.length, maxA = 1e-9;
+      if (a && li > 0 && li < geom.length - 1) for (var k = 0; k < n; k++) if (a[k] > maxA) maxA = a[k];
+      cells.forEach(function (cell, k) {
+        var fill = surf2;
+        if (a) {
+          if (li === 0) { var z = Math.max(-3, Math.min(3, a[k])); fill = z >= 0 ? mix(s1, surf2, z / 3) : mix(s2, surf2, -z / 3); }
+          else if (li === geom.length - 1) { fill = mix(s1, surf2, Math.pow(NET.probs ? NET.probs[k] : 0, 0.5)); }
+          else fill = a[k] <= 0 ? surf2 : mix(s1, surf2, 0.15 + 0.85 * a[k] / maxA);
+        }
+        ctx.fillStyle = fill; ctx.fillRect(cell.x, cell.y, cell.w, cell.h);
+      });
+      ctx.strokeStyle = line; ctx.lineWidth = 1; ctx.strokeRect(cells[0].x - 0.5, top - 0.5, cellW + 1, bottom - top + 1);
+    });
+    // labels
+    ctx.font = "11px 'IBM Plex Sans', sans-serif"; ctx.fillStyle = ink; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+    var names = ["input · " + NET.layers[0] + " features", "hidden · " + NET.layers[1] + " ReLU", "hidden · " + NET.layers[2] + " ReLU", "output · " + NET.layers[3] + " classes"];
+    names.forEach(function (t, i) { ctx.fillText(t, cols[i], top - 7); });
+    ctx.fillStyle = ink3; ctx.textBaseline = "top"; ctx.font = "10.5px 'IBM Plex Mono', monospace";
+    ["standardized", "dropout 0.2", "dropout 0.2", "softmax"].forEach(function (t, i) { ctx.fillText(t, cols[i], bottom + 6); });
+    // input group brackets
+    ctx.font = "10.5px 'IBM Plex Sans', sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.strokeStyle = ink3;
+    IN_GROUPS.forEach(function (g) {
+      var y0 = geom[0][g[1]].y, y1 = geom[0][g[2] - 1].y + geom[0][g[2] - 1].h, x = cols[0] - cellW / 2 - 8;
+      ctx.beginPath(); ctx.moveTo(x + 3, y0 + 1); ctx.lineTo(x, y0 + 1); ctx.lineTo(x, y1 - 1); ctx.lineTo(x + 3, y1 - 1); ctx.stroke();
+      ctx.fillStyle = ink2; ctx.fillText(g[0], x - 5, (y0 + y1) / 2);
+    });
+    // output class labels
+    ctx.textAlign = "left"; ctx.font = "10.5px 'IBM Plex Sans', sans-serif";
+    geom[3].forEach(function (cell, k) {
+      var p = NET.probs ? NET.probs[k] : 0, isTop = NET.probs && p === Math.max.apply(null, Array.from(NET.probs));
+      ctx.fillStyle = isTop ? ink : ink2; ctx.font = (isTop ? "600 " : "") + "10.5px 'IBM Plex Sans', sans-serif";
+      ctx.fillText(MODEL.class_labels[k], cell.x + cellW + 8, cell.cy);
+    });
+    NET.geom = { cells: geom, cellW: cellW };
+  }
+  $("cNet").addEventListener("mousemove", function (e) {
+    var tip = $("tipNet"), g = NET.geom; if (!g) return;
+    var r = this.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, hit = null;
+    g.cells.forEach(function (cells, li) { cells.forEach(function (cell, k) { if (x >= cell.x - 2 && x <= cell.x + cell.w + 2 && y >= cell.y && y <= cell.y + cell.h) hit = [li, k]; }); });
+    if (!hit) { tip.style.display = "none"; return; }
+    var li = hit[0], k = hit[1], a = NET.acts ? NET.acts[li][k] : 0, txt;
+    if (li === 0) txt = MotorFeatures.NAMES[k] + " · z = " + (a >= 0 ? "+" : "") + a.toFixed(2);
+    else if (li === g.cells.length - 1) txt = MODEL.class_labels[k] + " · p = " + ((NET.probs ? NET.probs[k] : 0) * 100).toFixed(1) + "% · logit " + a.toFixed(2);
+    else txt = "hidden " + (li) + " unit " + k + " · " + a.toFixed(3);
+    tip.textContent = txt; tip.style.display = "block"; tip.style.left = x + "px"; tip.style.top = y + "px";
+  });
+  $("cNet").addEventListener("mouseleave", function () { $("tipNet").style.display = "none"; });
+
+  function renderHyperparams() {
+    var tc = MODEL.train_config || {}, n = NET.layers, params = 0, macs = 0;
+    MODEL.layers.forEach(function (l) { params += l.W.length * l.W[0].length + l.b.length; macs += l.W.length * l.W[0].length; });
+    var rows = [["Layers", n.join(" → ")], ["Activation", "ReLU, softmax output"], ["Dropout", tc.dropout], ["Parameters", params.toLocaleString("en-US")],
+      ["MACs per inference", macs.toLocaleString("en-US")], ["Optimizer", tc.optimizer], ["Learning rate", tc.lr], ["Weight decay", tc.weight_decay],
+      ["LR schedule", tc.schedule], ["Epochs", tc.epochs], ["Batch size", tc.batch], ["Loss", tc.loss + ", label smoothing " + tc.label_smoothing],
+      ["Input scaling", tc.standardization], ["Split", tc.split], ["Windows train / val / test", tc.n_train + " / " + tc.n_val + " / " + tc.n_test],
+      ["Checkpoint", tc.checkpoint], ["Best validation accuracy", (MODEL.val_accuracy * 100).toFixed(2) + " %"], ["Test accuracy", (MODEL.test_accuracy * 100).toFixed(2) + " %"]];
+    $("hp").innerHTML = rows.map(function (r) { return "<div><span>" + r[0] + "</span><b>" + r[1] + "</b></div>"; }).join("");
+  }
+  function drawCurves() {
+    var h = MODEL.history || []; if (!h.length) return;
+    var ep = h.map(function (_, i) { return i + 1; }), loss = h.map(function (r) { return r[0]; }), acc = h.map(function (r) { return r[1] * 100; });
+    var c1 = $("cLoss"), s = setupCanvas(c1), pad = { l: 44, r: 10, t: 8, b: 22 };
+    var fr = frame(s.ctx, s.w, s.h, pad, [1, ep.length], [0, Math.max.apply(null, loss) * 1.05], { xlabel: "epoch" });
+    polyline(s.ctx, ep, loss, fr.sx, fr.sy, tok("--s2"), 1.5);
+    var c2 = $("cAcc"), s2 = setupCanvas(c2), lo = Math.floor(Math.min.apply(null, acc) - 1);
+    var fr2 = frame(s2.ctx, s2.w, s2.h, pad, [1, ep.length], [lo, 100], { xlabel: "epoch" });
+    polyline(s2.ctx, ep, acc, fr2.sx, fr2.sy, tok("--s1"), 1.5);
+    var best = acc.indexOf(Math.max.apply(null, acc));
+    s2.ctx.fillStyle = tok("--s1"); s2.ctx.beginPath(); s2.ctx.arc(fr2.sx(ep[best]), fr2.sy(acc[best]), 3.5, 0, 6.283); s2.ctx.fill();
+    s2.ctx.fillStyle = tok("--ink-2"); s2.ctx.font = "10.5px 'IBM Plex Mono', monospace"; s2.ctx.textAlign = "right"; s2.ctx.textBaseline = "bottom";
+    s2.ctx.fillText("best " + acc[best].toFixed(2) + "% @ " + ep[best], fr2.sx(ep[best]) - 6, fr2.sy(acc[best]) - 4);
+  }
+
+  // ---- MCU budget (mirrors mcu_profile.py) ----------------------------------
+  var mcuState = { target: 0, window: MODEL.window };
+  var selT = makePicker($("mcuTarget"), "mcuLbl", MCU.targets.map(function (t, i) { return { value: i, label: t.name }; }), 0, function (v) { mcuState.target = +v; renderMcu(); });
+  var selW = makePicker($("mcuWindow"), "winLbl", [16384, 8192, 4096, 2048].map(function (w) { return { value: w, label: w.toLocaleString("en-US") + " samples · " + (w / FS).toFixed(2) + " s · Δf " + (FS / w).toFixed(2) + " Hz" }; }), MODEL.window, function (v) { mcuState.window = +v; renderMcu(); });
+  function kb(x) { return x >= 1024 ? (x / 1024).toFixed(2) + " MB" : x.toFixed(0) + " KB"; }
+  function ms(x) { return x >= 100 ? x.toFixed(0) + " ms" : x >= 1 ? x.toFixed(1) + " ms" : (x * 1000).toFixed(0) + " µs"; }
+  function renderMcu() {
+    var t = MCU.targets[mcuState.target], win = mcuState.window, pl = MCU.pipeline, clk = t.clock_mhz * 1e6;
+    var layers = MODEL.layers.map(function (l) { return [l.W[0].length, l.W.length]; });
+    var params = 0, macs = 0, flashI8 = 0, actMax = 0;
+    layers.forEach(function (l) { params += l[0] * l[1] + l[1]; macs += l[0] * l[1]; flashI8 += l[0] * l[1] + 4 * l[1]; actMax = Math.max(actMax, l[0] + l[1]); });
+    var flashF32 = params * 4 / 1024, flashI8k = flashI8 / 1024, arena = (actMax * 4 + 2048) / 1024 + t.runtime_overhead_kb;
+    var winF32 = win * pl.channels * 4 / 1024, winI16 = win * pl.channels * 2 / 1024, fftWork = (win * 8 + (win / 2 + 1) * 4 + win * 4) / 1024;
+    var mlpF32 = macs * t.cycles_per_mac_f32 / clk * 1e3, mlpI8 = macs * t.cycles_per_mac_i8 / clk * 1e3;
+    var fftMs = t.fft_k * win * Math.log2(win) * pl.ffts_per_window / clk * 1e3, statsMs = win * pl.channels * 12 / clk * 1e3;
+    var featMs = fftMs + statsMs, totalMs = featMs + mlpF32, hopMs = win / 2 / pl.fs * 1e3, duty = totalMs / hopMs;
+    var ramI16 = winI16 + fftWork + arena, ramF32 = winF32 + fftWork + arena, usable = t.sram_usable_kb, verdict, cls, ramUsed;
+    if (ramF32 <= usable) { verdict = "fits in SRAM, float32 window"; cls = "ok"; ramUsed = ramF32; }
+    else if (ramI16 <= usable) { verdict = "fits in SRAM with an int16 window"; cls = "warn"; ramUsed = ramI16; }
+    else if (t.psram_kb && ramF32 <= t.psram_kb + usable) { verdict = "window must live in PSRAM"; cls = "warn"; ramUsed = ramI16; }
+    else { verdict = "does not fit: shorten the window or stream the FFTs"; cls = "crit"; ramUsed = ramI16; }
+    $("mcuModel").innerHTML = [["Architecture", NET.layers.join(" → ")], ["Parameters", params.toLocaleString("en-US")], ["MACs per inference", macs.toLocaleString("en-US")],
+      ["Weights, float32", flashF32.toFixed(1) + " KB flash"], ["Weights, int8 (+int32 bias)", flashI8k.toFixed(1) + " KB flash"], ["Tensor arena (activations + runtime)", "~" + arena.toFixed(0) + " KB RAM"],
+      ["Feature extractor", pl.ffts_per_window + " FFTs of " + win.toLocaleString("en-US") + " points"]].map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("");
+    $("mcuRam").innerHTML = [["Window buffer, " + pl.channels + " ch × float32", kb(winF32)], ["Window buffer, " + pl.channels + " ch × int16", kb(winI16)], ["FFT working set (complex in-place, spectrum, envelope)", kb(fftWork)],
+      ["Tensor arena", kb(arena)], ["Total with int16 window", kb(ramI16)], ["Total with float32 window", kb(ramF32)],
+      ["Available: SRAM ~" + usable + " KB usable" + (t.psram_kb ? ", PSRAM " + kb(t.psram_kb) : ", no PSRAM"), ""]].map(function (r, i, arr) { return "<tr" + (i >= 4 && i <= 5 ? " class='total'" : "") + "><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("");
+    $("ramBar").className = cls; $("ramBar").style.width = Math.min(100, ramUsed / usable * 100) + "%";
+    $("ramCap").textContent = kb(ramUsed) + " of " + usable + " KB SRAM"; $("ramVerdict").textContent = verdict;
+    var lcls = duty < 0.5 ? "ok" : duty < 1 ? "warn" : "crit";
+    $("mcuLat").innerHTML = [["FFTs (" + pl.ffts_per_window + " × " + win.toLocaleString("en-US") + "-point, " + t.core + ")", ms(fftMs)], ["Time-domain statistics and envelope smoothing", ms(statsMs)], ["MLP, float32", ms(mlpF32)], ["MLP, int8", ms(mlpI8)],
+      ["Total per window (float32 MLP)", ms(totalMs)], ["Window hop (50% overlap)", ms(hopMs)]].map(function (r, i) { return "<tr" + (i === 4 ? " class='total'" : "") + "><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("");
+    $("latBar").className = lcls; $("latBar").style.width = Math.min(100, duty * 100) + "%";
+    $("latCap").textContent = "CPU duty " + (duty * 100).toFixed(0) + "% at " + t.clock_mhz + " MHz"; $("latVerdict").textContent = duty < 1 ? "real time, " + (1 / duty).toFixed(1) + "× headroom" : "cannot keep up with the hop";
+    $("mcuNote").textContent = "Cost model: " + t.cycles_per_mac_f32 + " cycles per MAC in float32 and " + t.cycles_per_mac_i8 + " in int8 with the vendor's optimized kernels; FFT time ≈ " + t.fft_k + " · N · log₂N cycles with the vendor DSP library; 12 cycles per sample for statistics. " +
+      "The MLP is negligible, the budget is set by the feature extractor. Shorter windows cut RAM and time but coarsen the frequency resolution Δf; bearing sidebands at fe ± fr and the 2·s·fe broken-bar signature are the first features to suffer, and the model must be retrained for the new window. Measure on the board before trusting these numbers.";
+  }
+
+  // ---- diagnosis ----------------------------------------------------------
+  function chip(cls, text) { return '<span class="chip ' + cls + '"><span class="dot"></span>' + text + '</span>'; }
+  function renderDiagnosis(res, truth, tooSlow) {
+    var p = Array.from(res.probs), order = p.map(function (v, i) { return i; }).sort(function (a, b) { return p[b] - p[a]; });
+    var k = order[0], grp = MODEL.class_groups[k];
+    $("pred").textContent = tooSlow ? "Motor too slow to diagnose" : MODEL.class_labels[k];
+    var chips = "";
+    if (!tooSlow) {
+      chips += chip(k === truth ? "good" : "crit", k === truth ? "Matches ground truth" : "Missed · truth is " + MODEL.class_labels[truth]);
+      chips += chip(p[k] > 0.85 ? "neutral" : "warn", "confidence " + (p[k] * 100).toFixed(1) + "%");
+      chips += chip("neutral", GROUP_LABEL[grp] || grp);
+    } else chips += chip("neutral", "below 200 rpm");
+    $("chips").innerHTML = chips;
+    var f = res.raw, nm = MotorFeatures.NAMES;
+    function rv(name) { return f[nm.indexOf(name)]; }
+    $("kv").innerHTML =
+      "<span>shaft speed (key-phase)</span><b>" + rv("rpm").toFixed(0) + " rpm</b>" +
+      "<span>supply frequency fe</span><b>" + rv("fe_hz").toFixed(2) + " Hz</b>" +
+      "<span>slip</span><b>" + (rv("slip") * 100).toFixed(2) + " %</b>" +
+      "<span>torque</span><b>" + rv("torque_mean_nm").toFixed(1) + " Nm</b>" +
+      "<span>vibration rms (H)</span><b>" + rv("vib_h_rms").toFixed(4) + " g</b>" +
+      "<span>current unbalance</span><b>" + (rv("cur_unbalance") * 100).toFixed(2) + " %</b>";
+    var html = "";
+    order.slice(0, 6).forEach(function (i) {
+      html += '<div class="prob' + (i === truth ? " true" : "") + '"><span class="nm">' + MODEL.class_labels[i] + '</span><span class="bar"><i style="width:' + (p[i] * 100).toFixed(1) + '%"></i></span><span class="pc">' + (p[i] * 100).toFixed(1) + '%</span></div>';
+    });
+    $("probs").innerHTML = html;
+    $("diagSub").textContent = "Ground truth: " + MODEL.class_labels[truth] + " · " + state.rpm + " rpm · " + state.torque + " Nm";
+  }
+  function renderFeatures(res) {
+    var nm = MotorFeatures.NAMES, rows = "";
+    for (var i = 0; i < nm.length; i++) {
+      var z = (res.features[i] - MODEL.mean[i]) / MODEL.std[i], zc = Math.max(-3, Math.min(3, z));
+      var left = zc < 0 ? 50 + zc / 3 * 50 : 50, width = Math.abs(zc) / 3 * 50;
+      var g = nm[i].indexOf("vib_") === 0 ? "vibration" : nm[i].indexOf("cur_") === 0 ? "current" : nm[i].indexOf("trq_") === 0 ? "torque" : "operating point";
+      rows += "<tr><td class='n'>" + nm[i] + "</td><td>" + fmtNum(res.raw[i]) + "</td><td>" + res.features[i].toFixed(3) + "</td><td><span class='zbar'><i style='left:" + left + "%;width:" + width + "%'></i></span> " + (z >= 0 ? "+" : "") + z.toFixed(2) + "</td><td class='g'>" + g + "</td></tr>";
+    }
+    $("ftBody").innerHTML = rows;
+  }
+  function renderCharts(X, res) {
+    var ch = function (i, s) { var o = new Float64Array(X[i].length); for (var j = 0; j < o.length; j++) o[j] = X[i][j] / s; return o; };
+    drawScope("cKey", [X[0], ch(1, 0.1)], ["--s1", "--s2"], null, true);
+    drawScope("cVib", [ch(2, 0.1), ch(3, 0.1), ch(4, 0.1)], ["--s1", "--s2", "--s3"]);
+    drawScope("cCur", [ch(5, 0.1), ch(6, 0.1), ch(7, 0.1)], ["--s1", "--s2", "--s3"]);
+    var fr = res.aux.fr, fe = res.aux.fe, mp = MODEL.motor;
+    drawSpectrum("cSpecVib", res.aux.specVib[0], [0, 500], [
+      { f: fr, label: "1×", color: "--ink-2" }, { f: 2 * fr, label: "2×", color: "--ink-2" }, { f: 2 * fe, label: "2fe", color: "--s2" },
+      { f: 29 * fr, label: "gear mesh", color: "--ink-3", align: 29 * fr > 400 ? "right" : "left" }], {});
+    drawSpectrum("cEnv", res.aux.envVib[0], [0, 12 * fr], [
+      { f: mp.bpfo * fr, label: "BPFO", color: "--s2" }, { f: mp.bpfi * fr, label: "BPFI", color: "--s3" }, { f: 2 * mp.bsf * fr, label: "2×BSF", color: "--ink-2" },
+      { f: fr, label: "1×", color: "--ink-3" }], {});
+    drawSpectrum("cSpecCur", res.aux.specCur, [0, 8 * fe], [
+      { f: fe, label: "fe", color: "--ink-2" }, { f: fe - fr, label: "fe−fr", color: "--s3", align: "right" }, { f: fe + fr, label: "fe+fr", color: "--s3" },
+      { f: 3 * fe, label: "3fe", color: "--s2" }, { f: 5 * fe, label: "5fe", color: "--ink-3" }, { f: 7 * fe, label: "7fe", color: "--ink-3" }], { db: true });
+  }
+
+  // ---- single window ------------------------------------------------------
+  function runWindow() {
+    if (!state.variation) state.variation = MotorSynth.sampleVariation(MotorSynth.RNG(state.seed));
+    var rng = MotorSynth.RNG(state.seed + 101 * state.rpm + 7 * state.torque);
+    var n = N, fr = new Float64Array(n), tq = new Float64Array(n);
+    for (var i = 0; i < n; i++) { fr[i] = state.rpm / 60; tq[i] = state.torque; }
+    var X = MotorSynth.synthesize(fr, tq, MODEL.class_mech[state.fault], rng, state.variation);
+    var res = MotorFeatures.extract(X), fw = MotorMLP.forward(MODEL, res.features);
+    res.probs = fw.probs; NET.acts = fw.activations; NET.probs = fw.probs;
+    state.last = { X: X, res: res };
+    renderDiagnosis(res, state.fault, false);
+    renderFeatures(res);
+    renderCharts(X, res);
+    drawNetwork(NET.acts);
+  }
+
+  // ---- profile playback ---------------------------------------------------
+  function profileAt(u) { for (var i = 1; i < PROFILE.length; i++) if (u <= PROFILE[i][0]) { var a = PROFILE[i - 1], b = PROFILE[i]; return a[1] + (b[1] - a[1]) * (u - a[0]) / (b[0] - a[0]); } return 0; }
+  function condPoint(c, u) { var s = profileAt(u); return c.fam === "torque_circulation" ? { rpm: c.rpm, T: c.T * s } : { rpm: c.rpm * s, T: c.T }; }
+  var HOP_S = N / 2 / FS, RUN_S = 90;
+  function play() {
+    if (!state.tl || state.tl.done) {
+      var c = CONDS[+selC.value];
+      state.tl = { cond: c, k: 0, items: [], done: false, truth: state.fault,
+                   variation: MotorSynth.sampleVariation(MotorSynth.RNG(state.seed + 991)), nWin: Math.floor((RUN_S - N / FS) / HOP_S) + 1 };
+    }
+    state.playing = true; $("play").textContent = "Pause"; $("play").setAttribute("aria-pressed", "true"); $("stop").disabled = false;
+    selF.disabled = true; $("rpm").disabled = true; $("torque").disabled = true;
+    step();
+  }
+  function pause() { state.playing = false; if (state.timer) clearTimeout(state.timer); $("play").textContent = state.tl && !state.tl.done ? "Resume" : "Run profile"; $("play").setAttribute("aria-pressed", "false"); }
+  function resetProfile() { pause(); state.tl = null; $("stop").disabled = true; $("play").textContent = "Run profile"; selF.disabled = false; $("rpm").disabled = false; $("torque").disabled = false; $("tlSub").textContent = "Press “Run profile” to play a full operating profile"; drawTimeline(); runWindow(); }
+  function step() {
+    var tl = state.tl; if (!state.playing || tl.done) return;
+    var t0 = tl.k * HOP_S, t1 = t0 + N / FS, a = condPoint(tl.cond, t0 / RUN_S), b = condPoint(tl.cond, t1 / RUN_S);
+    var meanRpm = (a.rpm + b.rpm) / 2, item = { t: t0 + N / FS / 2, rpm: meanRpm, T: (a.T + b.T) / 2 };
+    state.rpm = Math.round(meanRpm); state.torque = Math.round(item.T); $("rpm").value = Math.max(200, state.rpm); $("torque").value = state.torque; fmtRpm(); fmtT();
+    if (meanRpm < 200) { item.skipped = true; $("pred").textContent = "Motor too slow to diagnose"; $("chips").innerHTML = chip("neutral", "below 200 rpm · window skipped"); $("probs").innerHTML = ""; }
+    else {
+      var rng = MotorSynth.RNG(state.seed + 31 * tl.k), fr = new Float64Array(N), tq = new Float64Array(N);
+      for (var i = 0; i < N; i++) { var u = i / (N - 1); fr[i] = (a.rpm + (b.rpm - a.rpm) * u) / 60; tq[i] = a.T + (b.T - a.T) * u; }
+      var X = MotorSynth.synthesize(fr, tq, MODEL.class_mech[tl.truth], rng, tl.variation);
+      var res = MotorFeatures.extract(X), fw = MotorMLP.forward(MODEL, res.features); res.probs = fw.probs; NET.acts = fw.activations; NET.probs = fw.probs;
+      var p = Array.from(res.probs), k = p.indexOf(Math.max.apply(null, p));
+      item.pred = k; item.conf = p[k]; item.ok = k === tl.truth;
+      renderDiagnosis(res, tl.truth, false); renderFeatures(res); renderCharts(X, res); drawNetwork(NET.acts);
+    }
+    tl.items.push(item); tl.k++;
+    var nOk = tl.items.filter(function (x) { return x.ok; }).length, nDiag = tl.items.filter(function (x) { return !x.skipped; }).length;
+    $("tlSub").textContent = tl.cond.label + " · t = " + t0.toFixed(1) + " s · " + nOk + "/" + nDiag + " windows correct";
+    drawTimeline();
+    if (tl.k >= tl.nWin) { tl.done = true; pause(); $("play").textContent = "Run again"; selF.disabled = false; $("rpm").disabled = false; $("torque").disabled = false; return; }
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    state.timer = setTimeout(step, reduce ? 0 : 140);
+  }
+  function drawTimeline() {
+    var c = $("cTl"), s = setupCanvas(c), pad = { l: 48, r: 48, t: 36, b: 22 };
+    var tl = state.tl, cond = tl ? tl.cond : CONDS[+selC.value];
+    var fr = frame(s.ctx, s.w, s.h, pad, [0, RUN_S], [0, 3000], { xlabel: "s", xstep: 10 });
+    // torque axis on the right
+    var syT = function (T) { return s.h - pad.b - T / 40 * (s.h - pad.t - pad.b); };
+    s.ctx.fillStyle = tok("--s2"); s.ctx.textAlign = "left"; s.ctx.textBaseline = "middle"; s.ctx.font = "11px 'IBM Plex Mono', monospace";
+    [0, 10, 20, 30, 40].forEach(function (T) { s.ctx.fillText(T + "", s.w - pad.r + 6, syT(T)); });
+    // planned profile curves
+    var xs = [], rp = [], tq = [];
+    for (var i = 0; i <= 180; i++) { var t = i / 180 * RUN_S, pt = condPoint(cond, t / RUN_S); xs.push(t); rp.push(pt.rpm); tq.push(pt.T); }
+    polyline(s.ctx, xs, rp, fr.sx, fr.sy, tok("--s1"), 1.5);
+    polyline(s.ctx, xs, tq, fr.sx, syT, tok("--s2"), 1.5);
+    // verdict strip
+    var y0 = pad.t - 18, hgt = 10;
+    s.ctx.fillStyle = tok("--ink-3"); s.ctx.font = "10.5px 'IBM Plex Mono', monospace"; s.ctx.textAlign = "left"; s.ctx.textBaseline = "middle";
+    s.ctx.fillText("MLP verdict per 1.28 s window", pad.l, y0 - 8);
+    if (tl) {
+      var wpx = (fr.sx(HOP_S) - fr.sx(0));
+      tl.items.forEach(function (it) {
+        s.ctx.fillStyle = it.skipped ? tok("--line") : it.ok ? tok("--good") : tok("--crit");
+        s.ctx.fillRect(fr.sx(it.t - N / FS / 2), y0, Math.max(1, wpx - 1), hgt);
+      });
+      if (!tl.done) { var xt = fr.sx(tl.k * HOP_S); s.ctx.strokeStyle = tok("--ink"); s.ctx.lineWidth = 1; s.ctx.beginPath(); s.ctx.moveTo(xt, pad.t); s.ctx.lineTo(xt, s.h - pad.b); s.ctx.stroke(); }
+    }
+    hover.cTl = { xr: [0, RUN_S], pad: pad, w: s.w };
+  }
+  attachHover("cTl", "tipTl", function (t) {
+    var tl = state.tl; if (!tl) { var pt = condPoint(CONDS[+selC.value], t / RUN_S); return t.toFixed(1) + " s · " + pt.rpm.toFixed(0) + " rpm · " + pt.T.toFixed(1) + " Nm"; }
+    var it = null; tl.items.forEach(function (x) { if (Math.abs(x.t - t) <= HOP_S / 2) it = x; }); if (!it) return null;
+    return it.t.toFixed(1) + " s · " + it.rpm.toFixed(0) + " rpm · " + (it.skipped ? "skipped" : MODEL.class_labels[it.pred] + " " + (it.conf * 100).toFixed(0) + "%");
+  });
+
+  // ---- boot -------------------------------------------------------------------
+  $("accTest").textContent = (MODEL.test_accuracy * 100).toFixed(1) + " %";
+  fmtRpm(); fmtT();
+  renderHyperparams(); drawCurves(); renderMcu();
+  updateRig(); runWindow(); drawTimeline();
+  var redraw = function () { if (state.last) { renderCharts(state.last.X, state.last.res); } drawTimeline(); drawNetwork(NET.acts); drawCurves(); };
+  window.addEventListener("resize", function () { clearTimeout(debounce); debounce = setTimeout(redraw, 120); });
+  if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
+  new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+})();
+</script>

@@ -1,0 +1,19 @@
+{
+  "_note": "Order-of-magnitude cost model for a first sizing pass. cycles_per_mac_* are effective cycles per multiply-accumulate in a dense layer with the vendor's optimized kernel (ESP-NN, CMSIS-NN); fft_k is the constant in cycles ~= fft_k * N * log2(N) for an N-point real float FFT with the vendor DSP library (ESP-DSP, CMSIS-DSP). Calibrate on the device before trusting any number.",
+  "targets": [
+    {"key": "esp32s3", "name": "ESP32-S3 (e.g. XIAO ESP32S3 Sense)", "core": "Xtensa LX7, FPU + SIMD", "clock_mhz": 240,
+     "sram_kb": 512, "sram_usable_kb": 380, "psram_kb": 8192, "flash_kb": 8192,
+     "cycles_per_mac_f32": 1.5, "cycles_per_mac_i8": 0.5, "fft_k": 2.5, "runtime_overhead_kb": 12},
+    {"key": "esp32", "name": "ESP32 (original)", "core": "Xtensa LX6, FPU", "clock_mhz": 240,
+     "sram_kb": 520, "sram_usable_kb": 300, "psram_kb": 4096, "flash_kb": 4096,
+     "cycles_per_mac_f32": 3.0, "cycles_per_mac_i8": 1.5, "fft_k": 4.0, "runtime_overhead_kb": 12},
+    {"key": "rp2350", "name": "Raspberry Pi Pico 2 (RP2350)", "core": "Cortex-M33, FPU", "clock_mhz": 150,
+     "sram_kb": 520, "sram_usable_kb": 480, "psram_kb": 0, "flash_kb": 4096,
+     "cycles_per_mac_f32": 3.0, "cycles_per_mac_i8": 2.0, "fft_k": 5.0, "runtime_overhead_kb": 12},
+    {"key": "nrf52840", "name": "Arduino Nano 33 BLE Sense (nRF52840)", "core": "Cortex-M4F, FPU", "clock_mhz": 64,
+     "sram_kb": 256, "sram_usable_kb": 200, "psram_kb": 0, "flash_kb": 1024,
+     "cycles_per_mac_f32": 4.0, "cycles_per_mac_i8": 2.0, "fft_k": 6.0, "runtime_overhead_kb": 12}
+  ],
+  "pipeline": {"channels": 8, "fs": 12800, "ffts_per_window": 22,
+               "_ffts": "3 current spectra + per vibration axis (spectrum, envelope FFT+IFFT, envelope spectrum, band RMS) x3 = 15 + current envelope 2 + torque spectrum and band RMS 2"}
+}

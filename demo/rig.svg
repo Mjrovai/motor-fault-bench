@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 330" role="img" aria-label="Side view of the MCC5-THU test rig: three-phase supply with current clamps feeding a 2.2 kW induction motor shown in cutaway with stator, rotor, and bearings; a triaxial accelerometer on the drive end; a key-phase sensor; a torque sensor; a two-stage parallel gearbox; a magnetic powder brake as load; eight sensor cables run along a tray to a 12.8 kHz data acquisition unit." font-family="IBM Plex Sans, system-ui, sans-serif" font-size="11">
+  <defs>
+    <marker id="rig-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker>
+    <pattern id="rig-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#8A96A3" stroke-width="1.2"/></pattern>
+  </defs>
+
+  <!-- cable tray: eight channels to the DAQ -->
+  <g class="cable" fill="none" stroke="#8A96A3" stroke-width="1.2">
+    <path d="M150,143 V70 H1000 V130"/>
+    <path d="M393,104 V70"/>
+    <path d="M452,140 V70"/>
+    <path d="M515,170 V70"/>
+  </g>
+  <text x="700" y="64" text-anchor="middle" fill="#8A96A3" font-family="IBM Plex Mono, monospace" font-size="10" class="lbl2">8 synchronous channels, 12.8 kHz</text>
+
+  <!-- baseplate -->
+  <rect x="20" y="262" width="880" height="10" rx="2" fill="#D5DBE1" stroke="#5B6774" class="body"/>
+
+  <!-- three-phase supply and variable-speed drive -->
+  <g data-info="Three-phase supply through a variable-speed drive: sets the constant speeds of 1000, 2000, and 3000 rpm and the 0 to 3000 rpm ramps of the speed profiles." tabindex="0">
+    <title>Three-phase supply and drive</title>
+    <rect x="20" y="140" width="80" height="100" rx="3" fill="#E9EDF1" stroke="#5B6774" class="body"/>
+    <text x="60" y="184" text-anchor="middle" fill="#16202A" font-weight="600" class="lbl">3-φ supply</text>
+    <text x="60" y="199" text-anchor="middle" fill="#5B6774" font-size="10" class="lbl">drive</text>
+  </g>
+  <!-- phase lines A, B, C to the terminal box -->
+  <g fill="none" stroke="#5B6774" stroke-width="1.4" class="wire">
+    <path d="M100,150 H180 V100 H250"/>
+    <path d="M100,160 H112 M128,160 H180 V108 H250"/>
+    <path d="M100,170 H180 V116 H250"/>
+  </g>
+  <text x="104" y="146" fill="#5B6774" font-size="9" class="lbl">A</text>
+  <text x="104" y="181" fill="#5B6774" font-size="9" class="lbl">C</text>
+  <!-- series resistor on phase B: voltage unbalance controller (Fig. 9) -->
+  <g id="f-supply" data-info="Voltage unbalance controller (Fig. 9): a series resistor in one supply phase, set to 4% or 8% unbalance." tabindex="0">
+    <title>Series resistor, voltage unbalance controller</title>
+    <rect x="112" y="156" width="16" height="8" fill="#FFFFFF" stroke="#5B6774" class="metal"/>
+  </g>
+  <!-- current clamps (Fluke i30s), channels 6-8 -->
+  <g data-info="Three Fluke i30s current clamps, 100 mV/A: phase A, B, and C currents, channels 6 to 8." tabindex="0">
+    <title>Current clamps, channels 6–8</title>
+    <circle cx="150" cy="150" r="7" fill="#E1F0F7" stroke="#0A7FB0" stroke-width="1.6" class="sensor"/>
+    <circle cx="150" cy="160" r="7" fill="#E1F0F7" stroke="#0A7FB0" stroke-width="1.6" class="sensor"/>
+    <circle cx="150" cy="170" r="7" fill="#E1F0F7" stroke="#0A7FB0" stroke-width="1.6" class="sensor"/>
+    <text x="150" y="196" text-anchor="middle" fill="#0A7FB0" font-family="IBM Plex Mono, monospace" font-size="9.5" class="lbl-s">i30s · ch 6–8</text>
+  </g>
+
+  <!-- motor -->
+  <g data-info="QABP-90L2 three-phase asynchronous motor, 2.2 kW, 2 pole pairs, 0.5 mm air gap, SKF 6205-2Z C3 bearings at both ends." tabindex="0">
+    <title>2.2 kW asynchronous motor</title>
+    <rect x="186" y="145" width="14" height="90" rx="3" fill="#E9EDF1" stroke="#5B6774" class="body"/>
+    <path d="M190,160 V220 M195,160 V220" stroke="#8A96A3" fill="none"/>
+    <rect x="200" y="125" width="200" height="130" rx="6" fill="#E9EDF1" stroke="#5B6774" class="body"/>
+    <path d="M215,125 V117 M230,125 V117 M325,125 V117 M340,125 V117 M355,125 V117" stroke="#5B6774" fill="none"/>
+    <rect x="250" y="96" width="60" height="26" rx="2" fill="#E9EDF1" stroke="#5B6774" class="body"/>
+    <text x="280" y="113" text-anchor="middle" fill="#5B6774" font-size="9" class="lbl">terminals</text>
+    <rect x="400" y="148" width="8" height="84" rx="1" fill="#D5DBE1" stroke="#5B6774" class="body"/>
+  </g>
+  <!-- winding fault controller: shunt resistor across two taps (Fig. 3) -->
+  <g id="f-winding-ctrl" data-info="Stator winding fault controller (Fig. 3): a variable shunt resistor across two taps of one phase, tuned to 5% or 10% circulating current." tabindex="0">
+    <title>Winding fault controller</title>
+    <rect x="316" y="102" width="22" height="14" rx="2" fill="#FFFFFF" stroke="#5B6774" class="metal"/>
+    <path d="M310,109 H316" stroke="#5B6774"/>
+    <text x="327" y="112" text-anchor="middle" fill="#5B6774" font-size="8" class="lbl">Rf</text>
+  </g>
+  <!-- cutaway: stator windings -->
+  <g id="f-stator" data-info="Stator windings: inter-turn short circuits raise the faulted phase current and create a negative-sequence component." tabindex="0">
+    <title>Stator windings</title>
+    <rect x="225" y="138" width="150" height="16" fill="url(#rig-hatch)" stroke="#5B6774" class="stator"/>
+    <rect x="225" y="226" width="150" height="16" fill="url(#rig-hatch)" stroke="#5B6774" class="stator"/>
+    <text x="300" y="132" text-anchor="middle" fill="#5B6774" font-size="9" class="lbl">stator</text>
+  </g>
+  <!-- cutaway: rotor with bars -->
+  <g id="f-rotor" data-info="Squirrel-cage rotor: three consecutive bars were removed for the broken-bar fault (end ring rebalanced); dynamic eccentricity makes it whirl in the air gap." tabindex="0">
+    <title>Rotor and rotor bars</title>
+    <rect x="222" y="168" width="160" height="44" rx="3" fill="#FFFFFF" stroke="#5B6774" class="metal"/>
+    <g id="f-rotor-bars" stroke="#8A96A3" stroke-width="2" class="bars"><path d="M236,172 V208 M250,172 V208 M264,172 V208 M278,172 V208 M292,172 V208 M306,172 V208 M320,172 V208 M334,172 V208 M348,172 V208 M362,172 V208"/></g>
+    <text x="302" y="223" text-anchor="middle" fill="#5B6774" font-size="9" class="lbl">rotor</text>
+  </g>
+  <!-- shaft -->
+  <g id="f-shaft" data-info="Motor shaft: bent by 0.2 mm in a four-point bending test for the bent-shaft fault." tabindex="0">
+    <title>Shaft</title>
+    <path d="M208,190 H480" stroke="#5B6774" stroke-width="6" fill="none" class="shaft"/>
+  </g>
+  <!-- bearings -->
+  <g id="f-bearing-fe" data-info="Fan-end bearing, SKF 6205-2Z C3." tabindex="0"><title>Fan-end bearing</title>
+    <circle cx="214" cy="190" r="9" fill="#FFFFFF" stroke="#5B6774" stroke-width="2" class="metal"/><circle cx="214" cy="190" r="3" fill="#5B6774" class="dot"/></g>
+  <g id="f-bearing-de" data-info="Drive-end bearing, SKF 6205-2Z C3: raceway notches (0.2 or 0.6 mm) and ball pitting are introduced here. BPFO 3.585, BPFI 5.415, BSF 2.357 times shaft speed." tabindex="0"><title>Drive-end bearing</title>
+    <circle cx="388" cy="190" r="9" fill="#FFFFFF" stroke="#5B6774" stroke-width="2" class="metal"/><circle cx="388" cy="190" r="3" fill="#5B6774" class="dot"/></g>
+  <!-- end-shield adjustment screws: static eccentricity (Fig. 4) -->
+  <g id="f-endshield" data-info="Static-eccentricity screws (Fig. 4): two opposed fine-adjustment screws on the end shield offset the stator by 0.125 or 0.250 mm, one turn = 0.250 mm." tabindex="0">
+    <title>End-shield adjustment screws</title>
+    <path d="M404,156 l-5,-5 h10 z M404,224 l-5,5 h10 z" fill="#5B6774" stroke="none" class="dot"/>
+  </g>
+  <!-- unbalance mass (dashed outline as in Fig. 5) -->
+  <g id="f-mass" data-info="Imbalance mass attached to the shaft (dashed outline in Fig. 5) for the rotor unbalance fault." tabindex="0">
+    <title>Imbalance mass</title>
+    <rect x="411" y="177" width="8" height="8" fill="#FFFFFF" stroke="#5B6774" stroke-dasharray="2 1.5" class="metal"/>
+  </g>
+  <!-- triaxial accelerometer on the drive end, channels 3-5 -->
+  <g data-info="TES001V triaxial accelerometer on the drive-end housing, 100 mV/g: horizontal radial (out of the page), axial (along the shaft), and vertical radial, channels 3 to 5." tabindex="0">
+    <title>Triaxial accelerometer, channels 3–5</title>
+    <rect x="378" y="106" width="18" height="18" rx="2" fill="#E1F0F7" stroke="#0A7FB0" stroke-width="1.6" class="sensor"/>
+    <path d="M384,104 V90" stroke="currentColor" fill="none" marker-end="url(#rig-arrow)"/>
+    <text x="384" y="86" text-anchor="middle" fill="#5B6774" font-size="8.5" class="lbl">V</text>
+    <path d="M398,115 H414" stroke="currentColor" fill="none" marker-end="url(#rig-arrow)"/>
+    <text x="421" y="118" fill="#5B6774" font-size="8.5" class="lbl">A</text>
+    <circle cx="370" cy="115" r="4" fill="none" stroke="currentColor"/><circle cx="370" cy="115" r="1.2" fill="currentColor"/>
+    <text x="362" y="118" text-anchor="end" fill="#5B6774" font-size="8.5" class="lbl">H</text>
+    <text x="440" y="100" text-anchor="middle" fill="#0A7FB0" font-family="IBM Plex Mono, monospace" font-size="9.5" class="lbl-s">TES001V · ch 3–5</text>
+  </g>
+  <!-- coupling -->
+  <rect x="424" y="176" width="14" height="28" rx="2" fill="#D5DBE1" stroke="#5B6774" class="body"/>
+  <!-- key-phase sensor, channel 1 -->
+  <g data-info="Key-phase sensor: one pulse per revolution from a mark on the shaft, channel 1. The shaft speed is derived from it." tabindex="0">
+    <title>Key-phase sensor, channel 1</title>
+    <rect x="446" y="140" width="12" height="16" rx="2" fill="#E1F0F7" stroke="#0A7FB0" stroke-width="1.6" class="sensor"/>
+    <path d="M452,156 V184" stroke="#0A7FB0" stroke-dasharray="2 2" fill="none" class="beam"/>
+    <rect x="450" y="185" width="4" height="10" fill="#0A7FB0" stroke="none" class="mark"/>
+    <text x="452" y="134" text-anchor="middle" fill="#0A7FB0" font-family="IBM Plex Mono, monospace" font-size="9.5" class="lbl-s">key-phase · ch 1</text>
+  </g>
+  <!-- torque sensor, channel 2 -->
+  <g data-info="S2001 torque sensor on the gearbox input shaft, ±0.5% F.S., 100 mV/Nm, channel 2." tabindex="0">
+    <title>Torque sensor, channel 2</title>
+    <rect x="476" y="165" width="6" height="50" fill="#D5DBE1" stroke="#5B6774" class="body"/>
+    <rect x="482" y="170" width="66" height="40" rx="8" fill="#E1F0F7" stroke="#0A7FB0" stroke-width="1.6" class="sensor"/>
+    <rect x="548" y="165" width="6" height="50" fill="#D5DBE1" stroke="#5B6774" class="body"/>
+    <text x="515" y="194" text-anchor="middle" fill="#0A7FB0" font-family="IBM Plex Mono, monospace" font-size="9.5" class="lbl-s">S2001 · ch 2</text>
+  </g>
+  <path d="M554,190 H600" stroke="#5B6774" stroke-width="6" fill="none" class="shaft"/>
+  <rect x="562" y="176" width="14" height="28" rx="2" fill="#D5DBE1" stroke="#5B6774" class="body"/>
+  <!-- two-stage parallel gearbox -->
+  <g data-info="Two-stage parallel gearbox (planetary stage removed) between the torque sensor and the brake. Its mesh frequency shows up in the vibration spectrum." tabindex="0">
+    <title>Two-stage parallel gearbox</title>
+    <rect x="600" y="130" width="120" height="125" rx="4" fill="#E9EDF1" stroke="#5B6774" class="body"/>
+    <circle cx="626" cy="190" r="12" fill="#FFFFFF" stroke="#5B6774" stroke-width="1.5" stroke-dasharray="3 2" class="metal"/>
+    <circle cx="662" cy="173" r="27" fill="#FFFFFF" stroke="#5B6774" stroke-width="1.5" stroke-dasharray="3 2" class="metal"/>
+    <circle cx="662" cy="173" r="10" fill="#FFFFFF" stroke="#5B6774" stroke-width="1.5" class="metal"/>
+    <circle cx="692" cy="197" r="28" fill="#FFFFFF" stroke="#5B6774" stroke-width="1.5" stroke-dasharray="3 2" class="metal"/>
+    <circle cx="626" cy="190" r="2" fill="#5B6774" class="dot"/><circle cx="662" cy="173" r="2" fill="#5B6774" class="dot"/><circle cx="692" cy="197" r="2" fill="#5B6774" class="dot"/>
+  </g>
+  <path d="M720,197 H770" stroke="#5B6774" stroke-width="6" fill="none" class="shaft"/>
+  <!-- magnetic powder brake -->
+  <g data-info="Magnetic powder brake acting as the load: 0 to 20 Nm or 0 to 40 Nm following the torque profiles of Fig. 2." tabindex="0">
+    <title>Magnetic powder brake (load)</title>
+    <rect x="770" y="150" width="90" height="94" rx="6" fill="#E9EDF1" stroke="#5B6774" class="body"/>
+    <rect x="782" y="162" width="66" height="70" rx="4" fill="none" stroke="#8A96A3" stroke-dasharray="3 2"/>
+    <text x="815" y="192" text-anchor="middle" fill="#16202A" font-weight="600" class="lbl">brake</text>
+    <text x="815" y="206" text-anchor="middle" fill="#5B6774" font-size="10" class="lbl">load</text>
+  </g>
+  <!-- DAQ -->
+  <g data-info="Multi-channel data acquisition, 12.8 kHz on all eight channels, 90 s per run, raw sensor volts saved as CSV." tabindex="0">
+    <title>Data acquisition</title>
+    <rect x="920" y="130" width="160" height="120" rx="4" fill="#E9EDF1" stroke="#5B6774" class="body"/>
+    <text x="1000" y="152" text-anchor="middle" fill="#16202A" font-weight="600" font-size="12" class="lbl">DAQ · 12.8 kHz</text>
+    <g fill="#5B6774" font-family="IBM Plex Mono, monospace" font-size="9.5" class="lbl2">
+      <text x="934" y="174">ch 1   key-phase</text>
+      <text x="934" y="189">ch 2   torque</text>
+      <text x="934" y="204">ch 3–5 vibration H·A·V</text>
+      <text x="934" y="219">ch 6–8 current A·B·C</text>
+      <text x="934" y="238">→ CSV, 9 columns, 90 s</text>
+    </g>
+  </g>
+
+  <!-- component labels under the baseplate -->
+  <g fill="#5B6774" text-anchor="middle" class="lbl">
+    <text x="60" y="292">Supply and drive</text>
+    <text x="300" y="292">Asynchronous motor, cutaway</text>
+    <text x="300" y="307" font-size="10" fill="#8A96A3">QABP-90L2 · 2.2 kW · 2 pole pairs</text>
+    <text x="515" y="292">Torque sensor</text>
+    <text x="660" y="292">Two-stage gearbox</text>
+    <text x="815" y="292">Magnetic powder brake</text>
+    <text x="1000" y="292">Data acquisition</text>
+  </g>
+</svg>
