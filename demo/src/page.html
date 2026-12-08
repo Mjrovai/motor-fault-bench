@@ -53,10 +53,11 @@ a{color:var(--accent)}
 .plate .v{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;color:var(--ink)}
 
 .wrap{max-width:1280px;margin:0 auto;padding:20px 24px 48px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
-@media (max-width:900px){.wrap{grid-template-columns:1fr}.controls{position:static}}
 
 /* controls */
 .controls{position:sticky;top:16px;display:flex;flex-direction:column;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}.controls{position:static;top:auto}}
+@media (max-width:560px){.wrap{padding:14px 12px 40px}.plate{grid-template-columns:repeat(2,auto)}}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:12.5px;font-weight:500;color:var(--ink-2)}
 .field .row{display:flex;justify-content:space-between;align-items:baseline}
@@ -118,7 +119,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:2px 0}
 @media (prefers-reduced-motion: reduce){.prob .bar i{transition:none}}
 
 /* charts */
-.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px 18px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:14px 18px}
 .chart{display:flex;flex-direction:column;gap:6px;min-width:0}
 .chart-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .chart-h h3{font-size:13px;font-weight:600;font-family:"IBM Plex Sans",sans-serif}
@@ -163,6 +164,8 @@ details[open] summary::before{transform:rotate(45deg)}
 .rig figcaption.fault .tag{color:var(--crit)}
 .rig .views{display:flex;gap:6px;align-items:center}
 .rig .views .btn{padding:4px 10px;font-size:12.5px}
+.rig .rig-swipe{display:none;margin:6px 0 0;font-size:12px;color:var(--ink-3)}
+@media (max-width:700px){.rig .rig-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.rig .rig-scroll svg{width:780px;max-width:none}.rig .rig-swipe{display:block}}
 .rig .photo img{display:block;max-width:100%;height:auto;border-radius:4px;margin:0 auto}
 .rig .photo figcaption{display:block}
 .rig .photo a{color:var(--accent)}
@@ -170,17 +173,17 @@ details[open] summary::before{transform:rotate(45deg)}
 
 /* neural network panel */
 .net-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.hp{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 18px;font-size:13px}
+.hp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:6px 18px;font-size:13px}
 .hp div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line-2);padding:4px 0}
 .hp span{color:var(--ink-2)}.hp b{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-weight:500;color:var(--ink);text-align:right}
-.curves{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px 18px}
+.curves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px 18px}
 .net-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-2);margin-top:4px}
 .net-legend i{display:inline-block;width:12px;height:8px;border-radius:2px;vertical-align:middle;margin-right:5px}
 
 /* MCU panel */
-.mcu-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 18px;margin-bottom:14px}
+.mcu-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px 18px;margin-bottom:14px}
 .mcu-controls .field label{font-size:12.5px;font-weight:500;color:var(--ink-2)}
-.mcu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px 22px}
+.mcu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px 22px}
 .mcu-grid h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-family:"IBM Plex Sans",sans-serif;font-weight:500;margin:0 0 6px}
 .mtable{width:100%;border-collapse:collapse;font-size:13px}
 .mtable td{padding:5px 0;border-bottom:1px solid var(--line-2);color:var(--ink-2)}
@@ -268,7 +271,8 @@ details[open] summary::before{transform:rotate(45deg)}
         </div>
         <span class="sub" style="flex-basis:100%">Drawn from Fig. 1 of the paper · hover or focus a component for its role · the part carrying the selected fault glows red · the shaft turns at the simulated speed, slowed down 20 times</span></div>
       <figure id="rigDraw">
-        {{RIG_SVG}}
+        <div class="rig-scroll">{{RIG_SVG}}</div>
+        <p class="rig-swipe">Swipe sideways to see the whole rig; tap a part for its role.</p>
         <figcaption id="rigInfo"><span class="tag" id="rigTag">Fault location</span><span id="rigText"></span></figcaption>
       </figure>
       <figure id="rigPhoto" class="photo" hidden>
