@@ -152,29 +152,20 @@ details[open] summary::before{transform:rotate(45deg)}
 /* test rig figure */
 .rig figure{margin:0}
 .rig svg{max-width:100%;height:auto;display:block;color:var(--ink)}
-.rig .body{fill:var(--surface-2);stroke:var(--ink-2)}
-.rig .metal{fill:var(--surface);stroke:var(--ink-2)}
-.rig .stator{fill:url(#rig-hatch);stroke:var(--ink-2)}
-.rig .shaft{stroke:var(--ink-2)}
-.rig .wire{stroke:var(--ink-2)}
-.rig .cable{stroke:var(--ink-3)}
-.rig .bars{stroke:var(--ink-3)}
-.rig .dot{fill:var(--ink-2)}
-.rig .sensor{fill:var(--accent-soft);stroke:var(--accent)}
-.rig .beam{stroke:var(--accent)}.rig .mark{fill:var(--accent)}
-.rig .lbl{fill:var(--ink-2)}.rig .lbl2{fill:var(--ink-3)}.rig .lbl-s{fill:var(--accent)}
-.rig text[font-weight="600"]{fill:var(--ink)}
+.rig .rig-bg{fill:var(--surface)}.rig .lbl-t{fill:var(--ink)}.rig .lbl2{fill:var(--ink-3)}.rig .axl{paint-order:stroke;stroke:var(--surface);stroke-width:3px}
 .rig [data-info]{cursor:pointer;outline:none}
-.rig [data-info]:hover .body,.rig [data-info]:hover .metal,.rig [data-info]:focus-visible .body,.rig [data-info]:focus-visible .metal{stroke:var(--accent);stroke-width:2}
-.rig .hot .body,.rig .hot .metal,.rig .hot .stator,.rig .hot.metal,.rig .hot.body{fill:var(--crit-soft)!important;stroke:var(--crit)!important;stroke-width:2.2!important}
-.rig .hot .shaft,.rig .hot.shaft,.rig .hot .bars,.rig .hot.bars{stroke:var(--crit)!important}
-.rig .hot .dot,.rig .hot.dot{fill:var(--crit)!important}
-.rig .hot{animation:rigPulse 1.6s ease-in-out infinite}
-@keyframes rigPulse{0%,100%{opacity:1}50%{opacity:.55}}
+.rig [data-info]:hover,.rig [data-info]:focus-visible{filter:url(#rig-hover)}
+.rig .hot,.rig .hot:hover{filter:url(#rig-glow);animation:rigPulse 1.6s ease-in-out infinite}
+@keyframes rigPulse{0%,100%{opacity:1}50%{opacity:.7}}
 @media (prefers-reduced-motion: reduce){.rig .hot{animation:none}}
 .rig figcaption{display:flex;gap:10px;align-items:baseline;margin-top:8px;font-size:13px;color:var(--ink-2);min-height:1.6em}
 .rig figcaption .tag{flex:none;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 .rig figcaption.fault .tag{color:var(--crit)}
+.rig .views{display:flex;gap:6px;align-items:center}
+.rig .views .btn{padding:4px 10px;font-size:12.5px}
+.rig .photo img{display:block;max-width:100%;height:auto;border-radius:4px;margin:0 auto}
+.rig .photo figcaption{display:block}
+.rig .photo a{color:var(--accent)}
 
 
 /* neural network panel */
@@ -270,10 +261,19 @@ details[open] summary::before{transform:rotate(45deg)}
 
   <main class="main">
     <section class="panel rig" aria-labelledby="rigH">
-      <div class="panel-h"><h2 id="rigH">Test rig</h2><span class="sub">Fig. 1 of the paper, redrawn · hover or focus a component for its role · the part carrying the selected fault is highlighted</span></div>
-      <figure>
+      <div class="panel-h"><h2 id="rigH">Test rig</h2>
+        <div class="views" role="group" aria-label="Test rig view">
+          <button class="btn" type="button" id="viewDraw" aria-pressed="true">Drawing</button>
+          <button class="btn" type="button" id="viewPhoto" aria-pressed="false">Photo</button>
+        </div>
+        <span class="sub" style="flex-basis:100%">Drawn from Fig. 1 of the paper · hover or focus a component for its role · the part carrying the selected fault glows red · the shaft turns at the simulated speed, slowed down 20 times</span></div>
+      <figure id="rigDraw">
         {{RIG_SVG}}
         <figcaption id="rigInfo"><span class="tag" id="rigTag">Fault location</span><span id="rigText"></span></figcaption>
+      </figure>
+      <figure id="rigPhoto" class="photo" hidden>
+        <img src="rig-photo.jpg" width="1250" height="610" loading="lazy" alt="Photo of the real MCC5-THU test rig with the paper's labels: data acquisition system, current clamps, frequency inverter, asynchronous motor, three-axis vibration acceleration sensors, speed sensor, torque sensor, parallel gearbox, and magnetic powder brake.">
+        <figcaption>Photo: Chen et al., “Multi-mode fault diagnosis datasets of three-phase asynchronous motor under variable working conditions,” <i>Data in Brief</i> 65 (2026) 112583, Fig. 1, <a href="https://doi.org/10.1016/j.dib.2026.112583">doi:10.1016/j.dib.2026.112583</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Shown unmodified.</figcaption>
       </figure>
     </section>
     <section class="panel" aria-labelledby="diagH">
@@ -376,7 +376,7 @@ details[open] summary::before{transform:rotate(45deg)}
       </div>
       <p><strong>The signals are synthetic, calibrated against the real recordings.</strong> They reproduce the acquisition layout and the 24 classes of the MCC5-THU dataset described in Chen, Liu, Li, Zou, He, and Zhou, <a href="https://doi.org/10.1016/j.dib.2026.112583">“Multi-mode fault diagnosis datasets of three-phase asynchronous motor under variable working conditions,”</a> Data in Brief 65 (2026). The healthy baseline was measured on the real healthy runs: a drive that sets the supply frequency, a slip proportional to the shaft torque, the stator-current curve, broadband structural vibration, and the gear mesh at 29×. Each fault’s amplitude was then tuned so its feature changes match the real data. The recordings also corrected the paper in two places: the motor has one pole pair, not two, and the torque sensor reads 0.7 to 6 Nm on the motor shaft, while 20 and 40 Nm are the brake setting.</p>
       <p>The classifier is a multi-layer perceptron trained in PyTorch on 54 order-tracked features. Every spectral feature is read at a multiple of the measured shaft or supply frequency, which is what lets one model work from 200 to 3000 rpm. Because the fault amplitudes now match the real rig, some faults are as hard to see here as they are there: the two winding-short severities, a bent shaft versus dynamic eccentricity, broken bars versus a healthy rotor, and the light versus high severity of the same defect. The kind of bearing defect and voltage unbalance stand out. Trained only on synthetic windows, this model labels 30.5% of the real MCC5-THU windows correctly across the 24 classes (chance is 4.2%), and 97.5% of the voltage-unbalance windows.</p>
-      <p>Code, training scripts, the calibration against the real data, the MCU budget script, and the fault catalog are in the <a href="https://github.com/Mjrovai/motor-fault-bench">motor-fault-bench repository on GitHub</a>. Built by Marcelo Rovai with Claude Fable 5.1 (Anthropic), which generated the simulator, model, and this page under his direction; Claude Opus 5.5 (Anthropic) recalibrated the simulator against the real recordings, also under his direction.</p>
+      <p>Code, training scripts, the calibration against the real data, the MCU budget script, and the fault catalog are in the <a href="https://github.com/Mjrovai/motor-fault-bench">motor-fault-bench repository on GitHub</a>. Built by Marcelo Rovai with Claude Fable 5.1 (Anthropic), which generated the simulator, model, and this page under his direction; Claude Opus 5.5 (Anthropic) recalibrated the simulator against the real recordings and drew the color test rig, also under his direction.</p>
     </section>
   </main>
 </div>
@@ -468,7 +468,7 @@ var MCU = {{TARGETS_JSON}};
 
   // ---- test rig figure ------------------------------------------------------
   var RIG_MAP = { outer: ["f-bearing-de"], inner: ["f-bearing-de"], ball: ["f-bearing-de"], unbalance: ["f-mass"],
-                  bent: ["f-shaft"], static_ecc: ["f-endshield"], dynamic_ecc: ["f-rotor"], broken_bar: ["f-rotor-bars"],
+                  bent: ["f-shaft", "f-shaft2"], static_ecc: ["f-endshield"], dynamic_ecc: ["f-rotor"], broken_bar: ["f-rotor-bars"],
                   winding: ["f-stator", "f-winding-ctrl"], volt_unbal: ["f-supply"] };
   var rigDefault = "";
   function updateRig() {
@@ -487,6 +487,46 @@ var MCU = {{TARGETS_JSON}};
     el.addEventListener("mouseenter", show); el.addEventListener("focus", show);
     el.addEventListener("mouseleave", hide); el.addEventListener("blur", hide);
   });
+
+  // drawing / photo toggle
+  function rigView(photo) {
+    $("rigDraw").hidden = photo; $("rigPhoto").hidden = !photo;
+    $("viewDraw").setAttribute("aria-pressed", String(!photo)); $("viewPhoto").setAttribute("aria-pressed", String(photo));
+  }
+  $("viewDraw").addEventListener("click", function () { rigView(false); });
+  $("viewPhoto").addEventListener("click", function () { rigView(true); });
+
+  // spinning parts: each [data-spin] group holds elements at angle data-a around the shaft;
+  // p1/p2 are the screen vectors of the two radial directions, d their depth (negative = facing us)
+  var SPIN_SLOW = 20, spinPhi = 0.35, spinLast = null, rigVisible = true;
+  var spinGroups = Array.prototype.map.call(document.querySelectorAll(".rig [data-spin]"), function (g) {
+    function v(n) { return g.getAttribute(n).split(",").map(Number); }
+    return { p1: v("data-p1"), p2: v("data-p2"), d: v("data-d"), k: +g.getAttribute("data-k"), face: g.hasAttribute("data-face"),
+             els: Array.prototype.map.call(g.querySelectorAll("[data-a]"), function (e) { return { e: e, a: +e.getAttribute("data-a") }; }) };
+  });
+  var led = document.getElementById("rig-led");
+  function spinApply() {
+    spinGroups.forEach(function (g) {
+      g.els.forEach(function (o) {
+        var a = o.a + spinPhi * g.k, c = Math.cos(a), s = Math.sin(a);
+        o.e.setAttribute("transform", "translate(" + (c * g.p1[0] + s * g.p2[0]).toFixed(1) + "," + (c * g.p1[1] + s * g.p2[1]).toFixed(1) + ")");
+        o.e.setAttribute("opacity", g.face ? 1 : Math.max(0, Math.min(1, -(c * g.d[0] + s * g.d[1]) * 4)).toFixed(2));
+      });
+    });
+    if (led) led.setAttribute("fill", Math.cos(spinPhi) > 0.93 ? "#FF4D4D" : "#5A1E1E");
+  }
+  function spinFrame(t) {
+    if (spinLast !== null && rigVisible && !document.hidden) {
+      spinPhi = (spinPhi + 2 * Math.PI * (state.rpm / 60) / SPIN_SLOW * Math.min(0.1, (t - spinLast) / 1000)) % (2 * Math.PI);
+      spinApply();
+    }
+    spinLast = t; requestAnimationFrame(spinFrame);
+  }
+  spinApply();
+  if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { rigVisible = es[0].isIntersecting; }).observe($("rigDraw"));
+    requestAnimationFrame(spinFrame);
+  }
 
   // ---- theme-aware canvas helpers -------------------------------------------
   function tok(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
