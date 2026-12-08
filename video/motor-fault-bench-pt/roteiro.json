@@ -1,0 +1,135 @@
+{
+ "pagina": "../../demo/index.html",
+ "lingua": "pt",
+ "saida": "motor-fault-bench-pt",
+ "rotulo": "Motor Fault Bench · MCC5-THU",
+ "titulo": "Motor Fault Bench",
+ "subtitulo": "A base de dados MCC5-THU\ne como usar o simulador.",
+ "modelo": "Claude Opus 5.5",
+ "credito": ["Simulador gerado pelo Claude Fable 5.1 e recalibrado pelo Claude Opus 5.5; vídeo gerado pelo Claude Opus 5.5; tudo sob a direção de Marcelo Rovai."],
+ "link": "mjrovai.github.io/motor-fault-bench/demo",
+ "tela": [1600, 900],
+ "espera_inicial": 1.5,
+ "abertura": {
+  "texto": "Motor Fault Bench. A base de dados MCC5-THU e como usar o simulador.",
+  "fala": "Motor Fault Bench. A base de dados eme cê cê cinco tê agá u, e como usar o simulador."
+ },
+ "cenas": [
+  {
+   "texto": "Este simulador se baseia na base de dados MCC5-THU, publicada por Chen e colegas na revista Data in Brief, em 2026. Um motor de indução trifásico de 2,2 kW foi gravado numa bancada de testes, com oito canais amostrados a 12,8 kHz. São 24 condições: motor saudável, falhas mecânicas e elétricas, defeitos de rolamento e combinações entre elas.",
+   "fala": "Este simulador se baseia na base de dados eme cê cê cinco tê agá u, publicada por Chen e colegas na revista Data in Brief, em dois mil e vinte e seis. Um motor de indução trifásico de dois vírgula dois quilowatts foi gravado numa bancada de testes, com oito canais amostrados a doze vírgula oito quilohertz. São vinte e quatro condições: motor saudável, falhas mecânicas e elétricas, defeitos de rolamento e combinações entre elas.",
+   "acoes": [
+    {"em": "publicada", "faz": "apontar", "alvo": "header a[href*='doi.org']", "dur": 0.8},
+    {"em": "trifásico", "faz": "destacar", "alvo": ".plate", "dur": 2.5},
+    {"em": "oito|8", "faz": "apontar", "alvo": {"sel": ".plate", "fx": 0.6, "fy": 0.3}, "dur": 0.7},
+    {"em": "condições", "faz": "apontar", "alvo": "#fault > button", "dur": 0.8}
+   ]
+  },
+  {
+   "texto": "Esta é a bancada. Um inversor de frequência aciona o motor. O eixo passa por um sensor de velocidade e um sensor de torque, depois por uma caixa de engrenagens, e um freio de pó magnético aplica a carga. Um acelerômetro na ponta do eixo mede três direções, e garras medem as correntes das três fases. O botão Photo mostra a bancada real, tirada do artigo.",
+   "fala": "Esta é a bancada. Um inversor de frequência aciona o motor. O eixo passa por um sensor de velocidade e um sensor de torque, depois por uma caixa de engrenagens, e um freio de pó magnético aplica a carga. Um acelerômetro na ponta do eixo mede três direções, e garras medem as correntes das três fases. O botão Foto mostra a bancada real, tirada do artigo.",
+   "acoes": [
+    {"em": 0.0, "faz": "rolar", "alvo": "#rigH", "margem": 20, "dur": 1.0},
+    {"em": "inversor", "faz": "apontar", "alvo": {"sel": "#rigDraw svg", "fx": 0.254, "fy": 0.2}, "dur": 0.7},
+    {"em": "motor", "faz": "apontar", "alvo": {"sel": "#rigDraw svg", "fx": 0.32, "fy": 0.5}, "dur": 0.6},
+    {"em": "velocidade", "faz": "apontar", "alvo": {"sel": "#rigDraw svg", "fx": 0.555, "fy": 0.53}, "dur": 0.6},
+    {"em": "torque", "faz": "apontar", "alvo": {"sel": "#rigDraw svg", "fx": 0.609, "fy": 0.59}, "dur": 0.5},
+    {"em": "engrenagens", "faz": "apontar", "alvo": {"sel": "#rigDraw svg", "fx": 0.74, "fy": 0.6}, "dur": 0.5},
+    {"em": "freio", "faz": "apontar", "alvo": {"sel": "#rigDraw svg", "fx": 0.9, "fy": 0.64}, "dur": 0.5},
+    {"em": "acelerômetro", "faz": "apontar", "alvo": {"sel": "#rigDraw svg", "fx": 0.437, "fy": 0.43}, "dur": 0.7},
+    {"em": "garras", "faz": "apontar", "alvo": {"sel": "#rigDraw svg", "fx": 0.309, "fy": 0.366}, "dur": 0.7},
+    {"em": "Foto|foto", "faz": "clicar", "alvo": "#viewPhoto", "dur": 0.7}
+   ]
+  },
+  {
+   "texto": "Vamos diagnosticar. Com o motor saudável a 1500 rpm e o freio em 20 newtons-metro, o simulador sintetiza uma janela de 1,28 segundo. A rede prevê Healthy, saudável, com 70% de confiança.",
+   "fala": "Vamos diagnosticar. Com o motor saudável a mil e quinhentas rotações por minuto e o freio em vinte newtons-metro, o simulador sintetiza uma janela de um vírgula vinte e oito segundo. A rede prevê: saudável, com setenta por cento de confiança.",
+   "acoes": [
+    {"em": 0.0, "faz": "clicar", "alvo": "#viewDraw", "dur": 0.5},
+    {"em": "diagnosticar", "faz": "clicar", "alvo": "#fault > button", "dur": 0.7},
+    {"em": "Com", "faz": "js", "codigo": "document.getElementById('fault-opt-0').scrollIntoView({block:'nearest'})"},
+    {"em": "saudável", "faz": "clicar", "alvo": "#fault-opt-0", "dur": 0.6},
+    {"em": "mil|1500", "faz": "apontar", "alvo": "#rpm", "dur": 0.6},
+    {"em": "freio", "faz": "apontar", "alvo": "#torque", "dur": 0.6},
+    {"em": "sintetiza", "faz": "rolar", "alvo": "#diagH", "margem": 20, "dur": 1.0},
+    {"em": "prevê", "faz": "destacar", "alvo": "#pred", "dur": 2.0},
+    {"em": "confiança", "faz": "destacar", "alvo": "#chips", "dur": 2.0}
+   ]
+  },
+  {
+   "texto": "Agora um defeito de rolamento: um entalhe na pista externa. No desenho, o rolamento do lado da ponta do eixo brilha em vermelho. No espectro de envelope, o pico cai sobre o marcador BPFO, cerca de três vezes e meia a velocidade do eixo, e a rede identifica o defeito.",
+   "fala": "Agora um defeito de rolamento: um entalhe na pista externa. No desenho, o rolamento do lado da ponta do eixo brilha em vermelho. No espectro de envelope, o pico cai sobre o marcador bê pê éfe ó, cerca de três vezes e meia a velocidade do eixo, e a rede identifica o defeito.",
+   "acoes": [
+    {"em": "rolamento", "faz": "clicar", "alvo": "#fault > button", "dur": 0.7},
+    {"em": "entalhe", "faz": "js", "codigo": "document.getElementById('fault-opt-12').scrollIntoView({block:'nearest'})"},
+    {"em": "externa", "faz": "clicar", "alvo": "#fault-opt-12", "dur": 0.6},
+    {"em": "desenho", "faz": "rolar", "alvo": "#rigH", "margem": 20, "dur": 0.9},
+    {"em": "brilha", "faz": "apontar", "alvo": {"sel": "#rigDraw svg", "fx": 0.455, "fy": 0.535}, "dur": 0.6},
+    {"em": "envelope", "faz": "rolar", "alvo": "#specH", "margem": 20, "dur": 1.0},
+    {"em": "pico", "faz": "apontar", "alvo": {"sel": "#cEnv", "fx": 0.37, "fy": 0.3}, "dur": 0.7},
+    {"em": "rede", "faz": "rolar", "alvo": "#diagH", "margem": 20, "dur": 0.9},
+    {"em": "identifica", "faz": "destacar", "alvo": "#pred", "dur": 2.0}
+   ]
+  },
+  {
+   "texto": "Mude a velocidade para 2500 rpm e o freio para 40 newtons-metro. Os marcadores de defeito acompanham a velocidade medida do eixo, então a mesma rede continua encontrando o defeito, agora com 81% de confiança.",
+   "fala": "Mude a velocidade para duas mil e quinhentas rotações por minuto e o freio para quarenta newtons-metro. Os marcadores de defeito acompanham a velocidade medida do eixo, então a mesma rede continua encontrando o defeito, agora com oitenta e um por cento de confiança.",
+   "acoes": [
+    {"em": "velocidade", "faz": "deslizar", "alvo": "#rpm", "valor": 2500, "dur": 1.2},
+    {"em": "freio", "faz": "deslizar", "alvo": "#torque", "valor": 40, "dur": 1.0},
+    {"em": "medida", "faz": "destacar", "alvo": "#kv", "dur": 2.0},
+    {"em": "confiança", "faz": "destacar", "alvo": "#chips", "dur": 2.0}
+   ]
+  },
+  {
+   "texto": "Os defeitos elétricos aparecem nas correntes. Com um pequeno desequilíbrio de tensão numa fase, o desequilíbrio de corrente salta de menos de meio por cento para 23%, e a rede tem certeza. As correntes das três fases já não têm a mesma amplitude.",
+   "fala": "Os defeitos elétricos aparecem nas correntes. Com um pequeno desequilíbrio de tensão numa fase, o desequilíbrio de corrente salta de menos de meio por cento para vinte e três por cento, e a rede tem certeza. As correntes das três fases já não têm a mesma amplitude.",
+   "acoes": [
+    {"em": "elétricos", "faz": "clicar", "alvo": "#fault > button", "dur": 0.7},
+    {"em": "pequeno", "faz": "js", "codigo": "document.getElementById('fault-opt-8').scrollIntoView({block:'nearest'})"},
+    {"em": "tensão", "faz": "clicar", "alvo": "#fault-opt-8", "dur": 0.6},
+    {"em": "salta", "faz": "destacar", "alvo": "#kv", "dur": 2.5},
+    {"em": "certeza", "faz": "destacar", "alvo": "#chips", "dur": 1.5},
+    {"em": "correntes#2", "faz": "rolar", "alvo": "#scopeH", "margem": 20, "dur": 0.9},
+    {"em": "amplitude", "faz": "apontar", "alvo": {"sel": "#cCur", "fx": 0.5, "fy": 0.25}, "dur": 0.7}
+   ]
+  },
+  {
+   "texto": "O botão New sample sorteia outra rodada, do jeito que uma gravação difere da seguinte. O Run profile toca um perfil completo de noventa segundos, janela por janela. Aqui o freio fica em 40 newtons-metro enquanto a velocidade sobe até 3000 rpm, e cada diagnóstico é marcado na linha do tempo. Para este defeito de rolamento, quase todas as janelas acertam, mesmo com a velocidade mudando.",
+   "fala": "O botão de nova amostra sorteia outra rodada, do jeito que uma gravação difere da seguinte. O botão de rodar o perfil toca um perfil completo de noventa segundos, janela por janela. Aqui o freio fica em quarenta newtons-metro enquanto a velocidade sobe até três mil rotações por minuto, e cada diagnóstico é marcado na linha do tempo. Para este defeito de rolamento, quase todas as janelas acertam, mesmo com a velocidade mudando.",
+   "acoes": [
+    {"em": 0.0, "faz": "apontar", "alvo": "#resample", "dur": 0.8},
+    {"em": "sorteia", "faz": "clicar", "alvo": "#fault > button", "dur": 0.5},
+    {"em": "outra", "faz": "js", "codigo": "document.getElementById('fault-opt-12').scrollIntoView({block:'nearest'})"},
+    {"em": "jeito", "faz": "clicar", "alvo": "#fault-opt-12", "dur": 0.5},
+    {"em": "gravação", "faz": "clicar", "alvo": "#cond > button", "dur": 0.5},
+    {"em": "seguinte", "faz": "js", "codigo": "document.getElementById('cond-opt-11').click()"},
+    {"em": "toca", "faz": "clicar", "alvo": "#play", "dur": 0.6},
+    {"em": "sobe", "faz": "rolar", "alvo": "#tlH", "margem": 20, "dur": 1.0},
+    {"em": "quase", "faz": "destacar", "alvo": "#tlSub", "dur": 2.5}
+   ]
+  },
+  {
+   "texto": "O classificador é um pequeno perceptron de múltiplas camadas: 54 atributos na entrada, 24 classes na saída, aceso com as ativações de cada janela. Abaixo, o simulador estima a memória e o tempo dele num microcontrolador como o ESP32-S3.",
+   "fala": "O classificador é um pequeno perceptron de múltiplas camadas: cinquenta e quatro atributos na entrada, vinte e quatro classes na saída, aceso com as ativações de cada janela. Abaixo, o simulador estima a memória e o tempo dele num microcontrolador como o ê ésse pê trinta e dois ésse três.",
+   "acoes": [
+    {"em": 0.0, "faz": "rolar", "alvo": "#netH", "margem": 20, "dur": 1.0},
+    {"em": "entrada", "faz": "apontar", "alvo": {"sel": "#cNet", "fx": 0.08, "fy": 0.5}, "dur": 0.8},
+    {"em": "saída", "faz": "apontar", "alvo": {"sel": "#cNet", "fx": 0.9, "fy": 0.5}, "dur": 0.8},
+    {"em": "Abaixo|abaixo", "faz": "rolar", "alvo": "#mcuH", "margem": 20, "dur": 1.0},
+    {"em": "memória", "faz": "destacar", "alvo": ".mcu-grid", "dur": 2.5},
+    {"em": "microcontrolador", "faz": "apontar", "alvo": "#mcuTarget > button", "dur": 0.7}
+   ]
+  },
+  {
+   "texto": "Um cuidado: os sinais são sintéticos, calibrados com as gravações reais. Um modelo treinado só com eles acerta cerca de 30% das janelas reais, contra 4% ao acaso. Use o simulador para aprender e testar ideias, e depois valide na base de dados real.",
+   "fala": "Um cuidado: os sinais são sintéticos, calibrados com as gravações reais. Um modelo treinado só com eles acerta cerca de trinta por cento das janelas reais, contra quatro por cento ao acaso. Use o simulador para aprender e testar ideias, e depois valide na base de dados real.",
+   "acoes": [
+    {"em": 0.0, "faz": "rolar", "alvo": "#aboutH", "margem": 20, "dur": 1.0},
+    {"em": "sintéticos", "faz": "destacar", "alvo": "#aboutH ~ p", "dur": 3.0},
+    {"em": "valide", "faz": "rolar", "alvo": 0, "dur": 1.2},
+    {"em": "base", "faz": "apontar", "alvo": "header a[href*='mendeley']", "dur": 0.8}
+   ]
+  }
+ ]
+}

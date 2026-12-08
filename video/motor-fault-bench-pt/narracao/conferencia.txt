@@ -1,0 +1,39 @@
+c0 (0.89)
+  texto:  Motor Fault Bench. A base de dados eme cê cê cinco tê agá u, e como usar o simulador.
+  ouvido: Motor Fault Bench, a base de dados MC5THU e como usar o simulador.
+
+c1 (0.96)
+  texto:  Este simulador se baseia na base de dados eme cê cê cinco tê agá u, publicada por Chen e colegas na revista Data in Brief, em dois mil e vinte e seis. Um motor de indução trifásico de dois vírgula dois quilowatts foi gravado numa bancada de testes, com oito canais amostrados a doze vírgula oito quilohertz. São vinte e quatro condições: motor saudável, falhas mecânicas e elétricas, defeitos de rolamento e combinações entre elas.
+  ouvido: Esse simulador se baseia na base de dados MCC5THU, publicada por Chen e colegas na revista Data in Brief, em 2026. Um motor de indução trifásico de 2 ,2 kW foi gravado numa bancada de testes com 8 canais amostrados a 12 ,8 kHz. São 24 condições, motor saudável, falhas mecânicas e elétricas, defeitos de rolamento e combinações entre elas.
+
+c2 (0.98)
+  texto:  Esta é a bancada. Um inversor de frequência aciona o motor. O eixo passa por um sensor de velocidade e um sensor de torque, depois por uma caixa de engrenagens, e um freio de pó magnético aplica a carga. Um acelerômetro na ponta do eixo mede três direções, e garras medem as correntes das três fases. O botão Foto mostra a bancada real, tirada do artigo.
+  ouvido: Esta é a bancada. O inversor de frequência aciona o motor. O eixo passa por um sensor de velocidade e um sensor de torque, depois por uma caixa de engrenagens e um freio de pó magnético aplica a carga. Um acelerômetro na ponta do eixo mede três direções e garras medem as correntes das três fases. Botão foto, mostra a bancada real tirada do artigo.
+
+c3 (0.83)  <-- conferir
+  texto:  Vamos diagnosticar. Com o motor saudável a mil e quinhentas rotações por minuto e o freio em vinte newtons-metro, o simulador sintetiza uma janela de um vírgula vinte e oito segundo. A rede prevê: saudável, com setenta por cento de confiança.
+  ouvido: Vamos diagnosticar. Com motor saudável a 1 .500 rotações por minuto e o freio em 20 Nm, o simulador sintetiza uma janela de 1 ,28 segundos. A rede prevê saudável com 70 % de confiança.
+
+c4 (0.97)
+  texto:  Agora um defeito de rolamento: um entalhe na pista externa. No desenho, o rolamento do lado da ponta do eixo brilha em vermelho. No espectro de envelope, o pico cai sobre o marcador bê pê éfe ó, cerca de três vezes e meia a velocidade do eixo, e a rede identifica o defeito.
+  ouvido: Agora um defeito de rolamento, um em talha na pista externa. No desenho, o rolamento do lado da ponta do eixo brilha em vermelho. No espectro de envelope, o pico cai sobre o marcador BPFO cerca de 3 vezes e meia a velocidade do eixo e a rede identifica o defeito.
+
+c5 (0.91)
+  texto:  Mude a velocidade para duas mil e quinhentas rotações por minuto e o freio para quarenta newtons-metro. Os marcadores de defeito acompanham a velocidade medida do eixo, então a mesma rede continua encontrando o defeito, agora com oitenta e um por cento de confiança.
+  ouvido: Mude a velocidade para 2 .000 e 500 rotações por minuto e o freio para 40 Nm. Os marcadores de defeito acompanham a velocidade medida do eixo, então a mesma rede continua encontrando o defeito, agora com 81 % de confiança.
+
+c6 (0.92)
+  texto:  Os defeitos elétricos aparecem nas correntes. Com um pequeno desequilíbrio de tensão numa fase, o desequilíbrio de corrente salta de menos de meio por cento para vinte e três por cento, e a rede tem certeza. As correntes das três fases já não têm a mesma amplitude.
+  ouvido: Os defeitos elétricos aparecem nas correntes. Com um pequeno desequilíbrio de tensão numa fase, o desequilíbrio de corrente salta de menos de 0 ,5 % para 20 % e 3 % e a rede tem certeza. As correntes das três fases já não têm a mesma amplitude.
+
+c7 (0.95)
+  texto:  O botão de nova amostra sorteia outra rodada, do jeito que uma gravação difere da seguinte. O botão de rodar o perfil toca um perfil completo de noventa segundos, janela por janela. Aqui o freio fica em quarenta newtons-metro enquanto a velocidade sobe até três mil rotações por minuto, e cada diagnóstico é marcado na linha do tempo. Para este defeito de rolamento, quase todas as janelas acertam, mesmo com a velocidade mudando.
+  ouvido: O botão de nova amostra sorteia outra rodada do jeito que uma gravação difere da seguinte. O botão de rodar o perfil toca um perfil completo de 90 segundos, janela por janela. Aqui o freio fica em 40 Nm, enquanto a velocidade sobe até 3 .000 rotações por minuto e cada diagnóstico é marcado na linha do tempo. Para este defeito de rolamento, quase todas as janelas acertam, mesmo com a velocidade está ali mudando.
+
+c8 (0.95)
+  texto:  O classificador é um pequeno perceptron de múltiplas camadas: cinquenta e quatro atributos na entrada, vinte e quatro classes na saída, aceso com as ativações de cada janela. Abaixo, o simulador estima a memória e o tempo dele num microcontrolador como o ê ésse pê trinta e dois ésse três.
+  ouvido: O classificador é um pequeno perceptron de múltiplas camadas, 54 atributos na entrada, 24 classes na saída, aceso com as ativações de cada janela. Abaixo, o simulador extima a memória e o tempo dele no microcontrolador, como o ESP32 -S3.
+
+c9 (1.00)
+  texto:  Um cuidado: os sinais são sintéticos, calibrados com as gravações reais. Um modelo treinado só com eles acerta cerca de trinta por cento das janelas reais, contra quatro por cento ao acaso. Use o simulador para aprender e testar ideias, e depois valide na base de dados real.
+  ouvido: Um cuidado, os sinais são sintéticos calibrados com as gravações reais. Um modelo treinado só com eles acerta cerca de 30 % das janelas reais contra 4 % ao acaso. Use o simulador para aprender e testar ideias e depois valide na base de dados real.

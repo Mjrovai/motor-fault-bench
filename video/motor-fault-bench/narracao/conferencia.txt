@@ -1,0 +1,39 @@
+c0 (0.88)
+  texto:  Motor Fault Bench. The M C C five T H U dataset, and how to use the simulator.
+  ouvido: Motor fault bench, the MCC5THU dataset and how to use the simulator.
+
+c1 (0.97)
+  texto:  This simulator is built on the M C C five T H U dataset, published by Chen and colleagues in Data in Brief in twenty twenty-six. A two point two kilowatt three-phase induction motor was recorded on a test rig, with eight channels sampled at twelve point eight kilohertz. There are twenty-four conditions: healthy, mechanical and electrical faults, bearing damage, and combinations of them.
+  ouvido: This simulator is built on the MCC -5 THU dataset published by Chen and colleagues in Data in Brief in 2026. A 2 .2 kW 3 -phase induction motor was recorded on a test rig with 8 channels sampled at 12 .8 kHz. There are 24 conditions, healthy, mechanical and electrical faults bearing damage and combinations of them.
+
+c2 (0.98)
+  texto:  Here is the rig. An inverter drives the motor. The shaft passes a speed sensor and a torque sensor, then a gearbox, and a powder brake sets the load. An accelerometer on the drive end measures three directions, and clamps measure the three phase currents. The Photo button shows the real rig, from the paper.
+  ouvido: Here is the rig. An inverter drives the motor. The shaft passes a speed sensor and a torque sensor, then a gearbox and a powder brake sets the load. An accelerometer on the drive end measures three directions and clamps measure these three phase currents. The photo button shows the real rig from the paper.
+
+c3 (0.95)
+  texto:  Let's diagnose. With a healthy motor at fifteen hundred R P M and a twenty newton-meter brake, the simulator synthesizes one window of one point two eight seconds. The network predicts Healthy, with seventy percent confidence.
+  ouvido: Let's diagnose. With a healthy motor at 1500 rpm and a 20 Nm brake, the simulator synthesizes one window of 1 .28 seconds. The network predicts healthy with 70 % confidence.
+
+c4 (0.92)
+  texto:  Now a bearing fault: a notch on the outer race. On the drawing, the drive-end bearing glows red. In the envelope spectrum, the peak sits on the B P F O marker, about three and a half times the shaft speed, and the network names the fault.
+  ouvido: Now a bearing fault, a notch on the outer race. On the drawing, the drive -end bearing glows red. In the envelope spectrum, the peak sits on the BPEF -O marker, about 3 .5 times the shaft speed and the network names the fault.
+
+c5 (0.95)
+  texto:  Change the speed to twenty-five hundred R P M and the brake to forty newton-meters. The fault markers follow the measured shaft speed, so the same network still finds the fault, now with eighty-one percent confidence.
+  ouvido: Change the speed to 2500 rpm and the brake to 40 Nm. The fault markers follow the measured shaft speed, so the same network still finds the fault, now with 81 % confidence.
+
+c6 (1.00)
+  texto:  Electrical faults show up in the currents. With a small voltage unbalance on one phase, the current unbalance jumps from under half a percent to twenty-three percent, and the network is certain. The three phase currents no longer have the same amplitude.
+  ouvido: Electrical faults show up in the currents. With a small voltage unbalance on one phase, the current unbalance jumps from under half a percent to 23 percent, and the network is certain. The three -phase currents no longer have the same amplitude.
+
+c7 (0.96)
+  texto:  The New sample button draws a different run, the way one recording differs from the next. Run profile plays a full ninety-second profile, window by window. Here the brake stays at forty newton-meters while the speed climbs to three thousand R P M, and every diagnosis is marked on the timeline. For this bearing fault, nearly every window is right, even as the speed changes.
+  ouvido: The new sample button draws a different run the way one recording differs from the next. Run profile plays a full 90 second profile, window by window. Here the break stays at 40 Nm, while the speed climbs to 3000 RPM and every diagnosis is marked on the timeline. For this bearing fault nearly every window is right, even as the speed changes.
+
+c8 (0.92)
+  texto:  The classifier is a small multilayer perceptron: fifty-four features in, twenty-four classes out, lit with the activations of each window. Below it, the simulator estimates its memory and time on a microcontroller such as the E S P thirty-two S three.
+  ouvido: The classifier is a small multi -layer perceptron, 54 features in 24 classes out, lit with the activations of each window. Below it, the simulator estimates its memory and time on a microcontroller such as the ESP32S3.
+
+c9 (1.00)
+  texto:  One caution: the signals are synthetic, calibrated against the real recordings. A model trained only on them labels about thirty percent of the real windows correctly, against four percent by chance. Use the simulator to learn and to test ideas, then validate on the real dataset.
+  ouvido: One caution, the signals are synthetic, calibrated against the real recordings. A model trained only on them labels about 30 % of the real windows correctly against 4 % by chance. Use the simulator to learn and to test ideas, then validate on the real dataset.

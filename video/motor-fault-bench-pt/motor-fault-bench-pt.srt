@@ -1,0 +1,138 @@
+1
+00:00:00,900 --> 00:00:07,275
+Motor Fault Bench. A base de dados MCC5-THU e
+como usar o simulador.
+
+2
+00:00:09,475 --> 00:00:19,781
+Este simulador se baseia na base de dados MCC5-THU, publicada por
+Chen e colegas na revista Data in Brief, em 2026.
+
+3
+00:00:19,831 --> 00:00:30,047
+Um motor de indução trifásico de 2,2 kW foi gravado numa bancada
+de testes, com oito canais amostrados a 12,8 kHz.
+
+4
+00:00:30,097 --> 00:00:40,043
+São 24 condições: motor saudável, falhas mecânicas e elétricas,
+defeitos de rolamento e combinações entre elas.
+
+5
+00:00:40,893 --> 00:00:45,102
+Esta é a bancada. Um inversor de frequência
+aciona o motor.
+
+6
+00:00:45,152 --> 00:00:55,423
+O eixo passa por um sensor de velocidade e um sensor de torque, depois por uma
+caixa de engrenagens, e um freio de pó magnético aplica a carga.
+
+7
+00:00:55,473 --> 00:01:02,352
+Um acelerômetro na ponta do eixo mede três direções, e
+garras medem as correntes das três fases.
+
+8
+00:01:02,402 --> 00:01:06,250
+O botão Photo mostra a bancada real, tirada do
+artigo.
+
+9
+00:01:07,100 --> 00:01:08,847
+Vamos diagnosticar.
+
+10
+00:01:08,897 --> 00:01:19,443
+Com o motor saudável a 1500 rpm e o freio em 20 newtons-metro, o
+simulador sintetiza uma janela de 1,28 segundo.
+
+11
+00:01:19,493 --> 00:01:24,458
+A rede prevê Healthy, saudável, com 70% de
+confiança.
+
+12
+00:01:25,308 --> 00:01:29,487
+Agora um defeito de rolamento: um entalhe na
+pista externa.
+
+13
+00:01:29,537 --> 00:01:34,362
+No desenho, o rolamento do lado da ponta do
+eixo brilha em vermelho.
+
+14
+00:01:34,412 --> 00:01:44,255
+No espectro de envelope, o pico cai sobre o marcador BPFO, cerca de três vezes
+e meia a velocidade do eixo, e a rede identifica o defeito.
+
+15
+00:01:45,105 --> 00:01:50,901
+Mude a velocidade para 2500 rpm e o freio para
+40 newtons-metro.
+
+16
+00:01:50,951 --> 00:02:03,963
+Os marcadores de defeito acompanham a velocidade medida do eixo, então a mesma
+rede continua encontrando o defeito, agora com 81% de confiança.
+
+17
+00:02:04,813 --> 00:02:08,180
+Os defeitos elétricos aparecem nas correntes.
+
+18
+00:02:08,230 --> 00:02:18,959
+Com um pequeno desequilíbrio de tensão numa fase, o desequilíbrio de corrente
+salta de menos de meio por cento para 23%, e a rede tem certeza.
+
+19
+00:02:19,009 --> 00:02:23,286
+As correntes das três fases já não têm a mesma
+amplitude.
+
+20
+00:02:24,136 --> 00:02:30,845
+O botão New sample sorteia outra rodada, do
+jeito que uma gravação difere da seguinte.
+
+21
+00:02:30,895 --> 00:02:36,896
+O Run profile toca um perfil completo de
+noventa segundos, janela por janela.
+
+22
+00:02:36,946 --> 00:02:46,799
+Aqui o freio fica em 40 newtons-metro enquanto a velocidade sobe até
+3000 rpm, e cada diagnóstico é marcado na linha do tempo.
+
+23
+00:02:46,849 --> 00:02:54,265
+Para este defeito de rolamento, quase todas as janelas
+acertam, mesmo com a velocidade mudando.
+
+24
+00:02:55,115 --> 00:03:07,727
+O classificador é um pequeno perceptron de múltiplas camadas: 54 atributos na
+entrada, 24 classes na saída, aceso com as ativações de cada janela.
+
+25
+00:03:07,777 --> 00:03:15,446
+Abaixo, o simulador estima a memória e o tempo
+dele num microcontrolador como o ESP32-S3.
+
+26
+00:03:16,296 --> 00:03:21,887
+Um cuidado: os sinais são sintéticos,
+calibrados com as gravações reais.
+
+27
+00:03:21,937 --> 00:03:28,861
+Um modelo treinado só com eles acerta cerca de
+30% das janelas reais, contra 4% ao acaso.
+
+28
+00:03:28,911 --> 00:03:35,522
+Use o simulador para aprender e testar ideias,
+e depois valide na base de dados real.
+

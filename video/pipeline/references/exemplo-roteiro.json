@@ -1,0 +1,89 @@
+{
+ "pagina": "../../prototipos/funcoes-trigonometricas.html",
+ "lingua": "pt",
+ "saida": "funcoes-trigonometricas-a-b",
+ "rotulo": "Da cópia à curiosidade · IA para professores",
+ "titulo": "Funções Trigonométricas",
+ "subtitulo": "O que os parâmetros a e b\nfazem com o gráfico.",
+ "modelo": "Claude Opus 5.5",
+ "tela": [
+  1600,
+  900
+ ],
+ "espera_inicial": 1.0,
+ "preparar": [
+  {
+   "faz": "rolar",
+   "alvo": "#formula",
+   "margem": 20,
+   "dur": 0.1
+  }
+ ],
+ "abertura": {
+  "texto": "Funções trigonométricas. O que os parâmetros a e b fazem com o gráfico.",
+  "fala": "Funções trigonométricas. O que os parâmetros á e bê fazem com o gráfico."
+ },
+ "cenas": [
+  {
+   "texto": "O parâmetro a soma um valor à função inteira. Com a igual a dois, a curva sobe duas unidades, e a imagem passa a ir de um a três.",
+   "fala": "O parâmetro á soma um valor à função inteira. Com á igual a dois, a curva sobe duas unidades, e a imagem passa a ir de um a três.",
+   "acoes": [
+    {
+     "em": 0.2,
+     "faz": "mover",
+     "alvo": "#a",
+     "dur": 0.8
+    },
+    {
+     "em": "igual",
+     "faz": "deslizar",
+     "alvo": "#a",
+     "valor": 2,
+     "dur": 1.0
+    },
+    {
+     "em": "sobe",
+     "faz": "apontar",
+     "alvo": {
+      "sel": "#plot",
+      "fx": 0.6,
+      "fy": 0.35
+     },
+     "dur": 0.7
+    },
+    {
+     "em": "imagem",
+     "faz": "destacar",
+     "alvo": "#img",
+     "dur": 2.5
+    }
+   ]
+  },
+  {
+   "texto": "Agora o b. Volto o a para zero e ponho b igual a três: a onda fica três vezes mais alta, e a amplitude é três.",
+   "fala": "Agora o bê. Volto o á para zero e ponho bê igual a três: a onda fica três vezes mais alta, e a amplitude é três.",
+   "acoes": [
+    {
+     "em": "volto",
+     "faz": "deslizar",
+     "alvo": "#a",
+     "valor": 0,
+     "dur": 0.8
+    },
+    {
+     "em": "ponho",
+     "faz": "deslizar",
+     "alvo": "#b",
+     "valor": 3,
+     "dur": 1.0
+    },
+    {
+     "em": "amplitude",
+     "faz": "destacar",
+     "alvo": "#amp",
+     "dur": 2.5
+    }
+   ]
+  }
+ ]
+}

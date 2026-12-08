@@ -5,3 +5,12 @@ tests/vectors/
 .DS_Store
 *.pdf
 !demo/how-the-video-was-made.pdf
+
+# video/: keep scripts, subtitles, checks, and guides; the videos are on YouTube
+video/*/work/
+video/**/*.mp4
+video/**/*.wav
+video/**/*.m4a
+!video/como-o-video-e-gerado.pdf
+!video/how-the-video-was-made.pdf
+video/*/montar.log

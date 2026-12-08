@@ -1,0 +1,112 @@
+[2026-12-08 15:05:06.987] [ctranslate2] [thread 10741484] [warning] Tip: experimental MPS backend is available and often 2x+ faster than CPU on Apple Silicon (varies by workload and hardware). Try device="mps".
+  c0 frase 0 tomada 0: nota  5.29 | Motorfold Bench
+  c0 frase 0 tomada 1: nota 14.29 | Motor Fault Bench
+  c0 frase 0 tomada 2: nota  5.30 | Motorfold Bench
+  c0 frase 1 tomada 0: nota 11.25 | the MCC5THU dataset and how to use the simulator.
+  c0 frase 1 tomada 1: nota 11.54 | the MCC5THU dataset and how to use the simulator.
+  c0 frase 1 tomada 2: nota 11.31 | the MCC -5THU dataset and how to use the simulator.
+=== c0 pronta (6.0s)
+  c1 frase 0 tomada 0: nota 12.96 | This simulator is built on the MCC5 THU dataset published by Chen and colleagues in Data in Brief in 2026.
+  c1 frase 0 tomada 1: nota 11.80 | This simulator is built on the MCC -5THU dataset, published by Chen and colleagues in data in brief in 2026.
+  c1 frase 0 tomada 2: nota  9.93 | This simulator is built on the MCC5 THU dataset published by Chen and colleagues in data in brief in 2026.
+  c1 frase 1 tomada 0: nota 12.19 | A 2 .2 kW 3 -phase induction motor was recorded on a test rig with 8 channels sampled at 12 .8 kHz.
+  c1 frase 1 tomada 1: nota 12.69 | A 2 .2 kW 3 -phase induction motor was recorded on a test rig with 8 channels sampled at 12 .8 kHz.
+  c1 frase 1 tomada 2: nota  8.05 | A 2 .2kW 3 -phase induction motor was recorded on a test rig with 8 channels sampled at 12 .8kHz.
+  c1 frase 2 tomada 0: nota 11.57 | There are 24 conditions, healthy, mechanical and electrical faults bearing damage and combinations of them.
+  c1 frase 2 tomada 1: nota 12.41 | there are 24 conditions, healthy, mechanical and electrical faults bearing damage and combinations of them.
+  c1 frase 2 tomada 2: nota 12.96 | There are 24 conditions, healthy, mechanical and electrical faults bearing damage and combinations of them.
+=== c1 pronta (27.6s)
+  c2 frase 0 tomada 0: nota 14.38 | Here is the rig
+  c2 frase 0 tomada 1: nota 14.63 | Here is the rig!
+  c2 frase 0 tomada 2: nota 14.43 | Here is the rig.
+  c2 frase 1 tomada 0: nota 14.34 | An inverter drives the motor.
+  c2 frase 1 tomada 1: nota 14.83 | An inverter drives the motor.
+  c2 frase 1 tomada 2: nota 14.82 | An inverter drives the motor.
+  c2 frase 2 tomada 0: nota 12.08 | The shaft passes a speed sensor and a torque sensor then a gearbox and a powder brake sets the load
+  c2 frase 2 tomada 1: nota 13.26 | The shaft passes a speed sensor and a torque sensor, then the gearbox and the powder brake sets the load.
+  c2 frase 2 tomada 2: nota 12.25 | The shaft passes a speed sensor and a torque sensor, then a gearbox and a powder brake sets the load.
+  c2 frase 3 tomada 0: nota 11.20 | An accelerometer on the drive end measures three directions and clamps measure the three phase currents.
+  c2 frase 3 tomada 1: nota 11.81 | An accelerometer on the drive end measures 3 directions and clamps measure the 3 phase currents.
+  c2 frase 3 tomada 2: nota 11.91 | An accelerometer on the drive end measures three directions and clamps measure these three phase currents.
+  c2 frase 4 tomada 0: nota 14.95 | The photo button shows the real rig from the paper.
+  c2 frase 4 tomada 1: nota 14.28 | The photo button shows the real rig from the paper.
+  c2 frase 4 tomada 2: nota 14.93 | The photo button shows the real rig from the paper.
+=== c2 pronta (22.2s)
+  c3 frase 0 tomada 0: nota 14.78 | Let's diagnose.
+  c3 frase 0 tomada 1: nota 14.70 | Let's diagnose.
+  c3 frase 0 tomada 2: nota 14.71 | Let's diagnose.
+  c3 frase 1 tomada 0: nota 11.34 | With a healthy motor at 1500 rpm and a 20 Nm brake, the simulator synthesizes one window of 1 .28 seconds.
+  c3 frase 1 tomada 1: nota  9.50 | With a healthy motor at 1500 rpm and a 20 Nm brake, the simulator synthesizes one window of 1 .28 seconds.
+  c3 frase 1 tomada 2: nota 11.51 | With a healthy motor at 1500 RPM and a 20 Nm brake, the simulator synthesizes one window of 1 .28 seconds.
+  c3 frase 2 tomada 0: nota  8.68 | The network predicts health with 70 % confidence.
+  c3 frase 2 tomada 1: nota 13.82 | The network predicts healthy with 70 % confidence.
+  c3 frase 2 tomada 2: nota 14.66 | The network predicts healthy with 70 % confidence.
+=== c3 pronta (16.7s)
+  c4 frase 0 tomada 0: nota 14.28 | Now a bearing fault a notch on the outer race
+  c4 frase 0 tomada 1: nota 14.74 | Now a bearing fault, a notch on the outer race.
+  c4 frase 0 tomada 2: nota 14.12 | Now a bearing fault, a notch on the outer race.
+  c4 frase 1 tomada 0: nota 12.38 | On the drawing, the drive -end bearing glows red.
+  c4 frase 1 tomada 1: nota 14.05 | On the drawing, the drive -end bearing glows red.
+  c4 frase 1 tomada 2: nota 13.22 | On the drawing, the drive -in bearing glows red.
+  c4 frase 2 tomada 0: nota 12.25 | In the envelope spectrum, the peak sits on the BPFO marker about three and a half times the shaft speed and the network names default.
+  c4 frase 2 tomada 1: nota 11.78 | In the envelope spectrum, the peak sits on the BPFO marker about three and a half times the shaft speed and the network names default.
+  c4 frase 2 tomada 2: nota 12.29 | In the envelope spectrum, the peak sits on the BPEFO marker about three and a half times the shaft speed and the network names default.
+=== c4 pronta (16.4s)
+  c5 frase 0 tomada 0: nota  9.76 | Change the speed to 2500 rpm and the brake to 40 Nm.
+  c5 frase 0 tomada 1: nota  9.42 | Change the speed to 2500 rpm and the brake to 40 Nm.
+  c5 frase 0 tomada 2: nota  9.73 | Change the speed to 2500 rpm and the brake to 14 Nm.
+  c5 frase 1 tomada 0: nota 10.33 | Default markers follow the measured shaft speed, so the same network still finds default, now with 81 % confidence.
+  c5 frase 1 tomada 1: nota 14.04 | The fault markers follow the measured shaft speed, so the same network still finds the fault, now with 81 % confidence.
+  c5 frase 1 tomada 2: nota 10.85 | Default markers follow the measured shaft speed, so the same network still finds default, now with 81 % confidence.
+=== c5 pronta (15.5s)
+  c6 frase 0 tomada 0: nota 14.82 | Electrical faults show up in the currents.
+  c6 frase 0 tomada 1: nota 15.00 | Electrical faults show up in the currents.
+  c6 frase 0 tomada 2: nota 14.81 | Electrical faults show up in the currents.
+  c6 frase 1 tomada 0: nota  9.89 | With a small voltage unbalance on one face, the current unbalance jumps from under 0 .5 % to 23 % and the network is certain.
+  c6 frase 1 tomada 1: nota 11.78 | With a small voltage unbalance on one face, the current unbalance jumps from under 0 .5 % to 23 % and the network is certain.
+  c6 frase 1 tomada 2: nota 11.56 | With a small voltage unbalance on one phase, the current unbalance jumps from under 0 .5 % to 0 .23 % and the network is certain.
+  c6 frase 2 tomada 0: nota 14.50 | The three phase currents no longer have the same amplitude.
+  c6 frase 2 tomada 1: nota 13.74 | The three phase currents no longer have the same amplitude.
+  c6 frase 2 tomada 2: nota 14.83 | The three phase currents no longer have the same amplitude.
+=== c6 pronta (18.4s)
+  c7 frase 0 tomada 0: nota 14.85 | The new sample button draws a different run, the way one recording differs from the next.
+  c7 frase 0 tomada 1: nota 13.29 | The new sample button draws a different run, the way one recording differs from the next.
+  c7 frase 0 tomada 2: nota 13.60 | The new sample button draws a different run, the way one recording differs from the next.
+  c7 frase 1 tomada 0: nota 13.89 | Run profile plays a full 90 second profile, window by window.
+  c7 frase 1 tomada 1: nota 14.87 | Run Profile plays a full 90 second profile, window by window.
+  c7 frase 1 tomada 2: nota 14.89 | Run profile plays a full 90 second profile, window by window.
+  c7 frase 2 tomada 0: nota  8.60 | Here the brake stays at 14 Newton meters while the speed climbs to 3000 rpm and every diagnosis is marked on the timeline.
+  c7 frase 2 tomada 1: nota 12.07 | Here the brake stays at 40 Newton meters while the speed climbs to 3000 rpm and every diagnosis is marked on the timeline.
+  c7 frase 2 tomada 2: nota 11.41 | Here, the brake stays at 40 Nm while the speed climbs to 3000 rpm and every diagnosis is marked on the timeline.
+  c7 frase 3 tomada 0: nota 14.92 | For this bearing fault, nearly every window is right, even as the speed changes.
+  c7 frase 3 tomada 1: nota 14.59 | For this bearing fault nearly every window is right, even as the speed changes.
+  c7 frase 3 tomada 2: nota 14.89 | For this bearing fault nearly every window is right, even as the speed changes.
+=== c7 pronta (26.2s)
+  c8 frase 0 tomada 0: nota 12.93 | The classifier is a small multi -layer perceptron, 54 features in, 24 classes out, lit with the activations of each window.
+  c8 frase 0 tomada 1: nota 13.24 | The classifier is a small multi -layer perceptron, 54 features in 24 classes out, lit with the activations of each window.
+  c8 frase 0 tomada 2: nota 12.11 | The classifier is a small multi -layer Perceptron Fiptron 54 features in 24 classes out, lit with the activations of each window.
+  c8 frase 1 tomada 0: nota  9.41 | Below it, the simulator estimates its memory and time on a microcontroller such as the ESP32S3.
+  c8 frase 1 tomada 1: nota  8.69 | Below it, the simulator estimates its memory and time on a microcontroller such as the ESP32S3.
+  c8 frase 1 tomada 2: nota  8.44 | Glow it, the simulator estimates its memory and time on a microcontroller such as the ESP32S3.
+=== c8 pronta (18.0s)
+  c9 frase 0 tomada 0: nota 14.53 | One caution, the signals are synthetic, calibrated against the real recordings.
+  c9 frase 0 tomada 1: nota 14.81 | One caution, the signals are synthetic, calibrated against the real recordings.
+  c9 frase 0 tomada 2: nota 14.41 | One caution, the signals are synthetic, calibrated against the real recordings.
+  c9 frase 1 tomada 0: nota 13.21 | A model trained only on them labels about 30 % of the real windows correctly, against 4 % by chance.
+  c9 frase 1 tomada 1: nota 13.90 | A model trained only on them labels about 30 % of the real windows correctly against 4 % by chance.
+  c9 frase 1 tomada 2: nota 14.05 | A model trained only on them labels about 30 % of the real Windows correctly against 4 % by chance.
+  c9 frase 2 tomada 0: nota 12.23 | Use the simulator to learn and to test ideas, then validate on the real dataset.
+  c9 frase 2 tomada 1: nota 13.43 | Use the simulator to learn and to test ideas, then validate on the real data set.
+  c9 frase 2 tomada 2: nota 13.72 | Use the simulator to learn and to test ideas, then validate on the real dataset.
+=== c9 pronta (20.3s)
+c0 (0.88)
+c1 (0.97)
+c2 (0.98)
+c3 (0.95)
+c4 (0.92)
+c5 (0.95)
+c6 (1.00)
+c7 (0.96)
+c8 (0.92)
+c9 (1.00)
+ok: narracao/palavras.json e narracao/conferencia.txt

@@ -1,0 +1,111 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:06.865
+Motor Fault Bench. The MCC5-THU dataset, and
+how to use the simulator.
+
+00:00:09.065 --> 00:00:18.227
+This simulator is built on the MCC5-THU dataset, published by
+Chen and colleagues in Data in Brief in 2026.
+
+00:00:18.277 --> 00:00:27.267
+A 2.2 kW three-phase induction motor was recorded on a test
+rig, with eight channels sampled at 12.8 kHz.
+
+00:00:27.317 --> 00:00:36.651
+There are 24 conditions: healthy, mechanical and electrical
+faults, bearing damage, and combinations of them.
+
+00:00:37.501 --> 00:00:40.803
+Here is the rig. An inverter drives the motor.
+
+00:00:40.853 --> 00:00:48.237
+The shaft passes a speed sensor and a torque sensor, then a
+gearbox, and a powder brake sets the load.
+
+00:00:48.287 --> 00:00:55.889
+An accelerometer on the drive end measures three directions,
+and clamps measure the three phase currents.
+
+00:00:55.939 --> 00:00:59.678
+The Photo button shows the real rig, from the
+paper.
+
+00:01:00.528 --> 00:01:01.814
+Let's diagnose.
+
+00:01:01.864 --> 00:01:12.058
+With a healthy motor at 1500 rpm and a 20 newton-meter brake, the
+simulator synthesizes one window of 1.28 seconds.
+
+00:01:12.108 --> 00:01:17.136
+The network predicts Healthy, with 70 percent
+confidence.
+
+00:01:17.986 --> 00:01:21.245
+Now a bearing fault: a notch on the outer
+race.
+
+00:01:21.295 --> 00:01:24.624
+On the drawing, the drive-end bearing glows
+red.
+
+00:01:24.674 --> 00:01:34.340
+In the envelope spectrum, the peak sits on the BPFO marker, about three and a
+half times the shaft speed, and the network names the fault.
+
+00:01:35.190 --> 00:01:40.338
+Change the speed to 2500 rpm and the brake to
+40 newton-meters.
+
+00:01:40.388 --> 00:01:50.651
+The fault markers follow the measured shaft speed, so the same network
+still finds the fault, now with 81 percent confidence.
+
+00:01:51.501 --> 00:01:54.637
+Electrical faults show up in the currents.
+
+00:01:54.687 --> 00:02:05.334
+With a small voltage unbalance on one phase, the current unbalance jumps from
+under half a percent to 23 percent, and the network is certain.
+
+00:02:05.384 --> 00:02:09.810
+The three phase currents no longer have the
+same amplitude.
+
+00:02:10.660 --> 00:02:17.149
+The New sample button draws a different run,
+the way one recording differs from the next.
+
+00:02:17.199 --> 00:02:21.925
+Run profile plays a full ninety-second
+profile, window by window.
+
+00:02:21.975 --> 00:02:30.963
+Here the brake stays at 40 newton-meters while the speed climbs to
+3000 rpm, and every diagnosis is marked on the timeline.
+
+00:02:31.013 --> 00:02:36.841
+For this bearing fault, nearly every window is
+right, even as the speed changes.
+
+00:02:37.691 --> 00:02:47.669
+The classifier is a small multilayer perceptron: 54 features in, 24
+classes out, lit with the activations of each window.
+
+00:02:47.719 --> 00:02:55.625
+Below it, the simulator estimates its memory and time on
+a microcontroller such as the ESP32-S3.
+
+00:02:56.475 --> 00:03:02.354
+One caution: the signals are synthetic,
+calibrated against the real recordings.
+
+00:03:02.404 --> 00:03:10.759
+A model trained only on them labels about 30 percent of the real
+windows correctly, against 4 percent by chance.
+
+00:03:10.809 --> 00:03:16.763
+Use the simulator to learn and to test ideas,
+then validate on the real dataset.
+

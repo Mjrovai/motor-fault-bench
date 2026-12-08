@@ -1,0 +1,112 @@
+[2026-12-08 15:44:10.419] [ctranslate2] [thread 10872340] [warning] Tip: experimental MPS backend is available and often 2x+ faster than CPU on Apple Silicon (varies by workload and hardware). Try device="mps".
+  c0 frase 0 tomada 0: nota  5.69 | Waterfault Bench
+  c0 frase 0 tomada 1: nota  9.26 | Motor Fall Bench
+  c0 frase 0 tomada 2: nota 14.41 | Motor Fault Bench.
+  c0 frase 1 tomada 0: nota  9.26 | A base de dados em MC5THU e como usar o simulador.
+  c0 frase 1 tomada 1: nota  9.58 | a base de dados mc -c5 -thu como usar o simulador.
+  c0 frase 1 tomada 2: nota  9.67 | na base de dados MCC5THU e como usar o simulador.
+=== c0 pronta (6.3s)
+  c1 frase 0 tomada 0: nota  3.81 | O simulador se baseia na base de dados MCC5TH1, publicada por Chen e colegas na revista Datembrief, em 2026.
+  c1 frase 0 tomada 1: nota 10.08 | Esse simulador se baseia na base de dados MCC5THU, publicada por Chen e colegas na revista Data in Brief, em 2026.
+  c1 frase 0 tomada 2: nota  7.26 | Esse simulador se baseia na base de dados MCC5THU, publicada por 100 colegas na revista Data in Brief, em 2026.
+  c1 frase 1 tomada 0: nota  9.54 | Um motor de indução trifássico de 2 ,2 kW foi gravado numa bancada de testes com 8 canais amostrados a 12 ,8 kHz.
+  c1 frase 1 tomada 1: nota  8.35 | O motor de indução trifásico de 2 ,2 kW foi gravado numa bancada de testes, com 8 canais amostrados a 12 ,8 kHz.
+  c1 frase 1 tomada 2: nota  9.35 | Um motor de indução trifásico de 2 ,2 kW foi gravado numa bancada de testes com 8 canais amostrados a 12 ,8 kHz.
+  c1 frase 2 tomada 0: nota 13.16 | são 24 condições. Motor, saudável, falhas mecânicas e elétricas, defeitos de rolamento e combinações entre elas.
+  c1 frase 2 tomada 1: nota 13.50 | São 24 condições, motor saudável, falhas mecânicas e elétricas, defeitos de rolamento e combinações entre elas.
+  c1 frase 2 tomada 2: nota 13.83 | São 24 condições, motor saudável, falhas mecânicas e elétricas, defeitos de rolamento e combinações entre elas.
+=== c1 pronta (30.6s)
+  c2 frase 0 tomada 0: nota 14.51 | Esta é a bancada.
+  c2 frase 0 tomada 1: nota 14.97 | Esta é a bancada.
+  c2 frase 0 tomada 2: nota 14.51 | Esta é a bancada.
+  c2 frase 1 tomada 0: nota 12.76 | O inversor de frequência aciona o motor.
+  c2 frase 1 tomada 1: nota 12.81 | O inversor de frequência aciona o motor.
+  c2 frase 1 tomada 2: nota 12.68 | O inversor de frequência aciona o motor.
+  c2 frase 2 tomada 0: nota 13.01 | O eixo passa por um sensor de velocidade e um sensor de torque, depois por uma caixa de engrenagens, e um freio de pó magnético aplica carga.
+  c2 frase 2 tomada 1: nota 13.32 | O eixo passa por um sensor de velocidade e um sensor de torque, depois por uma caixa de engrenagens e um freio de pó magnético aplica carga.
+  c2 frase 2 tomada 2: nota 12.70 | O eixo passa por um sensor de velocidade, um sensor de torque, então um sensor em granagem, depois por uma caixa de engrenagens, e um freio de qual o magnético aplica a carga.
+  c2 frase 3 tomada 0: nota 12.21 | O acelerômetro na ponta do eixo mede três direções e garras medem as correntes das três fases.
+  c2 frase 3 tomada 1: nota 12.21 | Um acelerômetro na ponta do eixo mede três direções e garras medem as correntes das três fases.
+  c2 frase 3 tomada 2: nota 14.22 | Um acelerômetro na ponta do eixo mede três direções e garras medem as correntes das três fases.
+  c2 frase 4 tomada 0: nota 14.96 | O botão foto mostra a bancada real tirada do artigo.
+  c2 frase 4 tomada 1: nota 14.18 | Botão foto mostra a bancada real tirada do artigo.
+  c2 frase 4 tomada 2: nota 11.87 | Bota um foto, mostra a bancada real, tirada do artigo.
+=== c2 pronta (25.4s)
+  c3 frase 0 tomada 0: nota 14.48 | Vamos diagnosticar.
+  c3 frase 0 tomada 1: nota -0.51 | Domus diagnosicare.
+  c3 frase 0 tomada 2: nota 14.32 | Vamos diagnosticar.
+  c3 frase 1 tomada 0: nota  5.55 | Com um motor saudável a 1 .500 rotações por minuto e o freio em 20 Nm, o simulador sintetiza uma janela de 1 ,28 s.
+  c3 frase 1 tomada 1: nota  3.47 | Com o motor saudável, a 1500 rotações por minuto e o freio em 20 Nm, o simulador sintetiza uma janela de 1 ,28 s.
+  c3 frase 1 tomada 2: nota  6.34 | Com motor saudável a 1 .500 rotações por minuto e o freio em 20 Nm, o simulador sintetiza uma janela de 1 ,28 s.
+  c3 frase 2 tomada 0: nota 14.97 | A rede prevê saudável com 70 % de confiança.
+  c3 frase 2 tomada 1: nota 14.03 | A rede prevê saudável com 70 % de confiança.
+  c3 frase 2 tomada 2: nota 14.70 | A rede prevê saudável com 70 % de confiança.
+=== c3 pronta (17.4s)
+  c4 frase 0 tomada 0: nota 14.88 | Agora um defeito de rolamento, um entalhe na pista externa.
+  c4 frase 0 tomada 1: nota 14.90 | Agora um defeito de rolamento, um entalhe na pista externa.
+  c4 frase 0 tomada 2: nota 13.41 | Agora um defeito de rolamento, um empale na pista externa.
+  c4 frase 1 tomada 0: nota 14.97 | No desenho, o rolamento do lado da ponta do eixo brilha em vermelho.
+  c4 frase 1 tomada 1: nota 14.99 | No desenho, o rolamento do lado da ponta do eixo brilha em vermelho.
+  c4 frase 1 tomada 2: nota 14.94 | No desenho, o rolamento do lado da ponta do eixo brilha em vermelho.
+  c4 frase 2 tomada 0: nota 12.61 | No espectro de envelope, o pico cai sobre o marcador BPFO cerca de três vezes e meia a velocidade do eixo e a rede identifica o defeito.
+  c4 frase 2 tomada 1: nota 11.54 | No espectro de envelope, o pico cai sobre o marcador BPFO, cerca de 3 vezes e meia velocidade do eixo e a rede identifica o defeito.
+  c4 frase 2 tomada 2: nota 12.59 | No espectro de envelope, o pico cai sobre o marcador BPFO a cerca de três vezes e meia a velocidade do eixo e a rede identifica o defeito.
+=== c4 pronta (19.0s)
+  c5 frase 0 tomada 0: nota  4.43 | O de a velocidade para 2 .500 rotações por minuto e o freio para 40 Nm.
+  c5 frase 0 tomada 1: nota 10.93 | Mude a velocidade para 2 .000 e 500 rotações por minuto e o freio para 40 Nm.
+  c5 frase 0 tomada 2: nota  9.38 | Mude a velocidade para 2 .500 rotações por minuto e o freio para 40 Nm.
+  c5 frase 1 tomada 0: nota 12.79 | Os marcadores de defeito acompanham a velocidade medida do eixo, então a mesma rede continua encontrando o defeito, agora com 80 % e 1 % de confiança.
+  c5 frase 1 tomada 1: nota 11.61 | Os marcadores de defeito acompanham a velocidade à medida do eixo, então a mesma rede continua encontrando o defeito agora com 80 % e 1 % de confiança.
+  c5 frase 1 tomada 2: nota 10.86 | Os marcadores de defeito acompanham a velocidade medida do eixo, então a mesma rede continua encontrando o defeito, agora com 81 % de confiança.
+=== c5 pronta (18.8s)
+  c6 frase 0 tomada 0: nota 14.99 | Os defeitos elétricos aparecem nas correntes.
+  c6 frase 0 tomada 1: nota 14.93 | Os defeitos elétricos aparecem nas correntes.
+  c6 frase 0 tomada 2: nota 14.75 | Os defeitos elétricos aparecem nas correntes.
+  c6 frase 1 tomada 0: nota  6.96 | Com um pequeno desequilíbrio de tensão em uma fase, o desequilíbrio de corrente salta de menos de 0 ,5 % prins para 20 % e 3 % e a rede tem certeza.
+  c6 frase 1 tomada 1: nota 12.48 | Com um pequeno desequilíbrio de tensão numa fase, o desequilíbrio de corrente salta de menos de 0 ,5 % para 23 % e a rede tem certeza.
+  c6 frase 1 tomada 2: nota 12.52 | Com um pequeno desequilíbrio de tensão numa fase, o desequilíbrio de corrente salta de menos de 0 ,5 % para 20 % e 3 % e a rede tem certeza.
+  c6 frase 2 tomada 0: nota 12.90 | Os correntes das três fases já não têm a mesma amplitude.
+  c6 frase 2 tomada 1: nota 14.46 | As correntes das três fases já não têm a mesma amplitude.
+  c6 frase 2 tomada 2: nota 14.95 | As correntes das três fases já não têm a mesma amplitude.
+=== c6 pronta (18.5s)
+  c7 frase 0 tomada 0: nota 14.90 | O botão de nova amostra sorteia outra rodada, do jeito que uma gravação difere da seguinte.
+  c7 frase 0 tomada 1: nota 14.99 | O botão de nova amostra sorteia outra rodada, do jeito que uma gravação difere da seguinte.
+  c7 frase 0 tomada 2: nota 14.99 | O botão de nova amostra sorteia outra rodada, do jeito que uma gravação difere da seguinte.
+  c7 frase 1 tomada 0: nota 14.10 | O botão de rodar o perfil toca um perfil completo de 90 segundos, janela por janela.
+  c7 frase 1 tomada 1: nota 14.97 | O botão de rodar o perfil toca um perfil completo de 90 segundos, janela por janela.
+  c7 frase 1 tomada 2: nota 14.04 | O botão de rodar o perfil toca um perfil completo de 90 segundos, janela por janela.
+  c7 frase 2 tomada 0: nota  9.13 | Aqui o freio fica em 40 Nm, enquanto a velocidade sobe até 3 .000 rotações por minuto. E cada diagnóstico é marcado na linha do tempo.
+  c7 frase 2 tomada 1: nota  8.29 | Aqui o freio fica em 40 Nm enquanto a velocidade sobe até 3 .000 rotações por minuto e cada diagnóstico é marcado na linha do tempo.
+  c7 frase 2 tomada 2: nota 11.32 | Aqui o freio fica em 40 Nm enquanto a velocidade sobe até 3 .000 rotações por minuto e cada diagnóstico é marcado na linha do tempo.
+  c7 frase 3 tomada 0: nota 13.43 | Para este defeito de rolamento, quase todas as janelas acertam mesmo com a velocidade mudando.
+  c7 frase 3 tomada 1: nota 13.53 | Para este defeito de enrolamento, quase todas as janelas acertam, mesmo com a velocidade mudando.
+  c7 frase 3 tomada 2: nota 14.89 | Para este defeito de rolamento, quase todas as janelas acertam, mesmo com a velocidade mudando.
+=== c7 pronta (30.2s)
+  c8 frase 0 tomada 0: nota 11.66 | O classificador é um pequeno perceptron de múltiplas camadas, 54 atributos na entrada, 24 classes na saída, aceso com as atifas e funções de cada janela.
+  c8 frase 0 tomada 1: nota 14.03 | O classificador é um pequeno perceptron de múltiplas camadas, 54 atributos na entrada, 24 classes na saída, aceso com as ativações de cada janela.
+  c8 frase 0 tomada 2: nota 11.02 | O classificador é um pequeno Perceptron de múltiplas camadas, 54 atributos na entrada, 24 classes na saída, aceso com as ativações de cada janela.
+  c8 frase 1 tomada 0: nota  9.05 | Abaixo o simulador estima a memória e o tempo dele no microcontrolador como e, sp30 e 2s3.
+  c8 frase 1 tomada 1: nota  9.58 | Abaixo, o simulador extima a memória e o tempo dele no microcontrolador como o ESP32 -S3.
+  c8 frase 1 tomada 2: nota  5.02 | Abaixo, os simuladores timam a memória e o tempo dele no microcontrolador como o ESP30 e 2S3.
+=== c8 pronta (20.4s)
+  c9 frase 0 tomada 0: nota 14.11 | Um cuidado, os sinais são sintéticos calibrados com as gravações reais.
+  c9 frase 0 tomada 1: nota 14.14 | Um cuidado, os sinais são sintéticos calibrados com as gravações reais.
+  c9 frase 0 tomada 2: nota 14.19 | Um cuidado, os sinais são sintéticos calibrados com as gravações reais.
+  c9 frase 1 tomada 0: nota 14.38 | Um modelo treinado só com eles acerta cerca de 30 % das janelas reais contra 4 % ao acaso.
+  c9 frase 1 tomada 1: nota 13.38 | O modelo treinado, só com eles, acerta cerca de 30 % das janelas reais, contra 4 % ao acaso.
+  c9 frase 1 tomada 2: nota 12.68 | O modelo treinado só com eles acerta cerca de 30 % das janelas reais contra 4 % ao acaso.
+  c9 frase 2 tomada 0: nota 14.97 | Use o simulador para aprender e testar ideias e depois valide na base de dados real.
+  c9 frase 2 tomada 1: nota 14.89 | Use o simulador para aprender e testar ideias e depois valide na base de dados real.
+  c9 frase 2 tomada 2: nota 14.98 | Use o simulador para aprender e testar ideias e depois valide na base de dados real.
+=== c9 pronta (19.3s)
+c0 (0.81)  <-- conferir
+c1 (0.96)
+c2 (0.98)
+c3 (0.83)  <-- conferir
+c4 (0.97)
+c5 (0.84)  <-- conferir
+c6 (0.92)
+c7 (0.95)
+c8 (0.95)
+c9 (1.00)
+ok: narracao/palavras.json e narracao/conferencia.txt
