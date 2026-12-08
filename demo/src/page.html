@@ -217,7 +217,7 @@ details[open] summary::before{transform:rotate(45deg)}
     <div>
       <div class="eyebrow">Fault diagnosis simulator · three-phase asynchronous motor · MLP classifier</div>
       <h1>Motor Fault Bench</h1>
-      <p class="lede">Synthesize the eight channels of the MCC5-THU test rig for any of 22 fault conditions, at any speed and load, and watch a small neural network diagnose the window in real time. Signals are synthetic, built from the paper's specifications.</p>
+      <p class="lede">Synthesize the eight channels of the MCC5-THU test rig for any of its 24 fault conditions, at any speed and load, and watch a small neural network diagnose the window in real time. Signals are synthetic, calibrated against the real recordings.</p>
       <nav class="links" aria-label="Project links">
         <a class="primary" href="https://github.com/Mjrovai/motor-fault-bench"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Source code and README on GitHub</a>
         <a href="https://doi.org/10.1016/j.dib.2026.112583">Paper: Chen et al., Data in Brief 65 (2026)</a>
@@ -226,7 +226,7 @@ details[open] summary::before{transform:rotate(45deg)}
     </div>
     <div class="plate" aria-label="Test rig nameplate">
       <div><span class="k">Motor</span><span class="v">QABP-90L2 · 2.2 kW</span></div>
-      <div><span class="k">Pole pairs</span><span class="v">2</span></div>
+      <div><span class="k">Pole pairs</span><span class="v">1 (measured)</span></div>
       <div><span class="k">Sampling</span><span class="v">12.8 kHz · 8 ch</span></div>
       <div><span class="k">Window</span><span class="v">16 384 smp · 1.28 s</span></div>
       <div><span class="k">Bearing</span><span class="v">SKF 6205-2Z C3</span></div>
@@ -245,20 +245,20 @@ details[open] summary::before{transform:rotate(45deg)}
       <p class="desc" id="faultDesc"></p>
     </div>
     <div class="field">
-      <div class="row"><label for="rpm">Shaft speed</label><output id="rpmOut" for="rpm">1500 rpm</output></div>
+      <div class="row"><label for="rpm">Speed setpoint</label><output id="rpmOut" for="rpm">1500 rpm</output></div>
       <input type="range" id="rpm" min="200" max="3000" step="10" value="1500">
     </div>
     <div class="field">
-      <div class="row"><label for="torque">Load torque</label><output id="torqueOut" for="torque">20 Nm</output></div>
+      <div class="row"><label for="torque">Brake load</label><output id="torqueOut" for="torque">20 Nm</output></div>
       <input type="range" id="torque" min="0" max="40" step="1" value="20">
     </div>
     <div class="btn-row">
       <button class="btn primary" id="resample" type="button">New sample</button>
     </div>
-    <p class="hint">Each sample draws a new run: sensor gains, noise level, resonance frequency, and fault severity jitter change, the way one recording differs from the next.</p>
+    <p class="hint">The speed is the drive setpoint; the shaft runs slightly slower, by the slip. The brake load is the 20 or 40 Nm of the dataset file names; through the gearbox the motor shaft sees 0.7 to 6 Nm. Each sample draws a new run: sensor gains, mounting, inherent asymmetries, and fault severity jitter change, the way one recording differs from the next.</p>
     <div class="divider"></div>
     <div class="field">
-      <label id="condLbl">Operating profile (Fig. 2 of the paper)</label>
+      <label id="condLbl">Operating profile (as measured on the real runs)</label>
       <div class="picker" id="cond"></div>
     </div>
     <div class="btn-row">
@@ -369,14 +369,14 @@ details[open] summary::before{transform:rotate(45deg)}
     <section class="panel about" aria-labelledby="aboutH">
       <h2 id="aboutH" style="margin-bottom:8px">About this simulator</h2>
       <div class="stat-row">
-        <div class="stat"><span class="k">Architecture</span><span class="v">54 → 128 → 64 → 22</span></div>
+        <div class="stat"><span class="k">Architecture</span><span class="v" id="archTxt">—</span></div>
         <div class="stat"><span class="k">Test accuracy</span><span class="v" id="accTest">—</span></div>
         <div class="stat"><span class="k">Split</span><span class="v">run-level</span></div>
-        <div class="stat"><span class="k">Training windows</span><span class="v">23 672</span></div>
+        <div class="stat"><span class="k">Training windows</span><span class="v" id="nTrain">—</span></div>
       </div>
-      <p><strong>The signals are synthetic.</strong> They reproduce the acquisition layout and fault catalog of the dataset described in Chen, Liu, Li, Zou, He, and Zhou, <a href="https://doi.org/10.1016/j.dib.2026.112583">“Multi-mode fault diagnosis datasets of three-phase asynchronous motor under variable working conditions,”</a> Data in Brief 65 (2026), with textbook fault signatures: bearing impulses at BPFO, BPFI, and 2×BSF, broken-bar sidebands at fe(1 ± 2s), unbalanced magnetic pull at 2fe, negative-sequence current for winding shorts and voltage unbalance. The real dataset (9.5 GB, Mendeley Data) shares the same 9-column CSV layout, so the same feature extractor can be pointed at it.</p>
-      <p>The classifier is a multi-layer perceptron trained in PyTorch on 54 order-tracked features. Every spectral feature is read at a multiple of the measured shaft or supply frequency, which is what lets one model work from 200 to 3000 rpm. Confusions you will see most often mirror the evaluation report: light versus high severity of the same fault, and light bearing defects at low speed drifting toward “healthy.”</p>
-      <p>Code, training scripts, the MCU budget script, and the paper-based fault catalog are in the <a href="https://github.com/Mjrovai/motor-fault-bench">motor-fault-bench repository on GitHub</a>. Built by Marcelo Rovai with Claude Fable 5.1 (Anthropic), which generated the simulator, model, and this page under his direction.</p>
+      <p><strong>The signals are synthetic, calibrated against the real recordings.</strong> They reproduce the acquisition layout and the 24 classes of the MCC5-THU dataset described in Chen, Liu, Li, Zou, He, and Zhou, <a href="https://doi.org/10.1016/j.dib.2026.112583">“Multi-mode fault diagnosis datasets of three-phase asynchronous motor under variable working conditions,”</a> Data in Brief 65 (2026). The healthy baseline was measured on the real healthy runs: a drive that sets the supply frequency, a slip proportional to the shaft torque, the stator-current curve, broadband structural vibration, and the gear mesh at 29×. Each fault’s amplitude was then tuned so its feature changes match the real data. The recordings also corrected the paper in two places: the motor has one pole pair, not two, and the torque sensor reads 0.7 to 6 Nm on the motor shaft, while 20 and 40 Nm are the brake setting.</p>
+      <p>The classifier is a multi-layer perceptron trained in PyTorch on 54 order-tracked features. Every spectral feature is read at a multiple of the measured shaft or supply frequency, which is what lets one model work from 200 to 3000 rpm. Because the fault amplitudes now match the real rig, some faults are as hard to see here as they are there: the two winding-short severities, a bent shaft versus dynamic eccentricity, broken bars versus a healthy rotor, and the light versus high severity of the same defect. The kind of bearing defect and voltage unbalance stand out. Trained only on synthetic windows, this model labels 30.5% of the real MCC5-THU windows correctly across the 24 classes (chance is 4.2%), and 97.5% of the voltage-unbalance windows.</p>
+      <p>Code, training scripts, the calibration against the real data, the MCU budget script, and the fault catalog are in the <a href="https://github.com/Mjrovai/motor-fault-bench">motor-fault-bench repository on GitHub</a>. Built by Marcelo Rovai with Claude Fable 5.1 (Anthropic), which generated the simulator, model, and this page under his direction; Claude Opus 5.5 (Anthropic) recalibrated the simulator against the real recordings, also under his direction.</p>
     </section>
   </main>
 </div>
@@ -400,12 +400,11 @@ var MCU = {{TARGETS_JSON}};
   var N = MotorFeatures.N, FS = MotorFeatures.FS, DF = MotorFeatures.DF;
   var $ = function (id) { return document.getElementById(id); };
   var GROUP_LABEL = { healthy: "Healthy", mechanical: "Mechanical", electrical: "Electrical", bearing: "Bearing", compound: "Compound" };
-  var PROFILE = [[0, 0], [0.111, 1], [0.333, 1], [0.389, 0.75], [0.611, 0.75], [0.667, 1], [0.889, 1], [1, 0]];
   var CONDS = [];
   ["torque_circulation", "speed_circulation"].forEach(function (fam) {
     [20, 40].forEach(function (T) { [1000, 2000, 3000].forEach(function (rpm) {
       CONDS.push({ key: fam + "_" + T + "Nm_" + rpm + "rpm", fam: fam, T: T, rpm: rpm,
-        label: (fam === "torque_circulation" ? "Constant " + rpm + " rpm, torque 0–" + T + " Nm" : "Constant " + T + " Nm, speed 0–" + rpm + " rpm") }); }); });
+        label: (fam === "torque_circulation" ? "Constant " + rpm + " rpm, brake 0–" + T + " Nm" : "Constant " + T + " Nm brake, speed up to " + rpm + " rpm") }); }); });
   });
   var state = { fault: 0, rpm: 1500, torque: 20, seed: 1, variation: null, playing: false, timer: null, tl: null, last: null };
 
@@ -764,7 +763,7 @@ var MCU = {{TARGETS_JSON}};
       "<span>shaft speed (key-phase)</span><b>" + rv("rpm").toFixed(0) + " rpm</b>" +
       "<span>supply frequency fe</span><b>" + rv("fe_hz").toFixed(2) + " Hz</b>" +
       "<span>slip</span><b>" + (rv("slip") * 100).toFixed(2) + " %</b>" +
-      "<span>torque</span><b>" + rv("torque_mean_nm").toFixed(1) + " Nm</b>" +
+      "<span>shaft torque</span><b>" + rv("torque_mean_nm").toFixed(2) + " Nm</b>" +
       "<span>vibration rms (H)</span><b>" + rv("vib_h_rms").toFixed(4) + " g</b>" +
       "<span>current unbalance</span><b>" + (rv("cur_unbalance") * 100).toFixed(2) + " %</b>";
     var html = "";
@@ -772,7 +771,7 @@ var MCU = {{TARGETS_JSON}};
       html += '<div class="prob' + (i === truth ? " true" : "") + '"><span class="nm">' + MODEL.class_labels[i] + '</span><span class="bar"><i style="width:' + (p[i] * 100).toFixed(1) + '%"></i></span><span class="pc">' + (p[i] * 100).toFixed(1) + '%</span></div>';
     });
     $("probs").innerHTML = html;
-    $("diagSub").textContent = "Ground truth: " + MODEL.class_labels[truth] + " · " + state.rpm + " rpm · " + state.torque + " Nm";
+    $("diagSub").textContent = "Ground truth: " + MODEL.class_labels[truth] + " · " + state.rpm + " rpm setpoint · " + state.torque + " Nm brake";
   }
   function renderFeatures(res) {
     var nm = MotorFeatures.NAMES, rows = "";
@@ -818,8 +817,7 @@ var MCU = {{TARGETS_JSON}};
   }
 
   // ---- profile playback ---------------------------------------------------
-  function profileAt(u) { for (var i = 1; i < PROFILE.length; i++) if (u <= PROFILE[i][0]) { var a = PROFILE[i - 1], b = PROFILE[i]; return a[1] + (b[1] - a[1]) * (u - a[0]) / (b[0] - a[0]); } return 0; }
-  function condPoint(c, u) { var s = profileAt(u); return c.fam === "torque_circulation" ? { rpm: c.rpm, T: c.T * s } : { rpm: c.rpm * s, T: c.T }; }
+  function condPoint(c, u) { return MotorSynth.profilePoint(c.fam, c.rpm, c.T, u); }
   var HOP_S = N / 2 / FS, RUN_S = 90;
   function play() {
     if (!state.tl || state.tl.done) {
@@ -891,6 +889,8 @@ var MCU = {{TARGETS_JSON}};
 
   // ---- boot -------------------------------------------------------------------
   $("accTest").textContent = (MODEL.test_accuracy * 100).toFixed(1) + " %";
+  $("archTxt").textContent = [MODEL.feature_names.length].concat(MODEL.layers.map(function (L) { return L.W.length; })).join(" → ");
+  $("nTrain").textContent = MODEL.train_config.n_train.toLocaleString("en-US").replace(/,/g, " ");
   fmtRpm(); fmtT();
   renderHyperparams(); drawCurves(); renderMcu();
   updateRig(); runWindow(); drawTimeline();

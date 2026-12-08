@@ -20,6 +20,7 @@ from .features import extract_features, windows, N_FEATURES, FEATURE_NAMES
 def _job(args):
     fi, ci, run, duration, seed = args
     X, fr, torque, _ = synthesize_run(FAULT_NAMES[fi], CONDITION_NAMES[ci], duration, seed)
+    # fr: commanded speed [Hz]; torque: brake torque [Nm] (meta keeps these setpoints)
     feats, meta = [], []
     for s, w in windows(X):
         mean_rpm = float(fr[s:s + w.shape[0]].mean() * 60.0)

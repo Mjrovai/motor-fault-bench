@@ -1,8 +1,8 @@
 // Line-by-line port of motor_sim/features.py (window = 16384 samples).
 var MotorFeatures = (function () {
   var FS = 12800, N = 16384, DF = FS / N, EPS = 1e-6;
-  var SENS_TORQUE = 0.1, SENS_VIB = 0.1, SENS_CUR = 0.1, KEY_HIGH = 5.0;
-  var MP = { polePairs: 2, bpfo: 3.585, bpfi: 5.415, bsf: 2.357, ftf: 0.398 };
+  var SENS_TORQUE = 0.1, SENS_VIB = 0.1, SENS_CUR = 0.1, KEY_HIGH = 4.0;
+  var MP = { polePairs: 1, bpfo: 3.585, bpfi: 5.415, bsf: 2.357, ftf: 0.398 };
   var HANN = new Float64Array(N), HANN_SUM = 0;
   for (var i = 0; i < N; i++) { HANN[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / N); HANN_SUM += HANN[i]; }
 
