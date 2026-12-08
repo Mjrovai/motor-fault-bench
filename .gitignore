@@ -4,3 +4,4 @@ data/*.npz
 tests/vectors/
 .DS_Store
 *.pdf
+!demo/how-the-video-was-made.pdf

@@ -18,7 +18,8 @@ def build(model_path, artifact_path=None):
     page = (page.replace("{{MODEL_JSON}}", json.dumps(model, separators=(",", ":")))
                 .replace("{{SYNTH_JS}}", js["synth"]).replace("{{FEATURES_JS}}", js["features"])
                 .replace("{{MLP_JS}}", js["mlp"])
-                .replace("{{TARGETS_JSON}}", json.dumps(targets, separators=(",", ":"))))
+                .replace("{{TARGETS_JSON}}", json.dumps(targets, separators=(",", ":")))
+                .replace("{{REAL_JSON}}", open(os.path.join(HERE, "demo", "sounds", "real.json")).read()))
     head, body = page.split("<!-- /head -->", 1)
     standalone = ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
                   "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
