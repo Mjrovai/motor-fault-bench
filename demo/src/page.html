@@ -46,6 +46,8 @@ a{color:var(--accent)}
 .links a{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:4px;font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;background:var(--ground)}
 .links a.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .links a:hover{border-color:var(--accent)}
+.links a.video{background:#C4161C;color:#fff;border-color:#C4161C}
+.links a.video:hover{background:#A31217;border-color:#A31217}
 .links svg{width:14px;height:14px;fill:currentColor}
 .plate{display:grid;grid-template-columns:repeat(4,auto);gap:4px 22px;font-size:12px;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--ground)}
 .plate div{display:flex;flex-direction:column}
@@ -74,6 +76,13 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:2px 0}
 .hint{font-size:12.5px;color:var(--ink-2);margin:0}
 .field.sound .hint{margin-top:6px}
 .field[hidden]{display:none}
+.btn.sound-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#FFC929;color:#2B2100;border-color:#E5AE00;font-weight:600}
+.btn.sound-btn:hover{background:#FFD45A}
+.btn.sound-btn[aria-pressed="true"]{background:#F2A900;color:#2B2100;border-color:#C98C00;box-shadow:inset 0 2px 4px rgba(0,0,0,.18)}
+.btn.sound-btn .ic{width:19px;height:19px;flex:none}
+.btn.sound-btn .ic-on,.btn.sound-btn[aria-pressed="true"] .ic-off{display:none}
+.btn.sound-btn[aria-pressed="true"] .ic-on{display:block}
+.vid .views .btn[aria-pressed="true"]{background:#C4161C;border-color:#C4161C;color:#fff}
 .field.sound .src{margin-top:6px}
 .field.sound .src .btn{padding:6px 10px;font-size:13px}
 .vid .views{display:flex;gap:6px;align-items:center}
@@ -232,8 +241,8 @@ details[open] summary::before{transform:rotate(45deg)}
         <a class="primary" href="https://github.com/Mjrovai/motor-fault-bench"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Source code and README on GitHub</a>
         <a href="https://doi.org/10.1016/j.dib.2026.112583">Paper: Chen et al., Data in Brief 65 (2026)</a>
         <a href="https://data.mendeley.com/datasets/6s3dggj9mw/1">Original dataset (Mendeley Data)</a>
-        <a href="#videos" data-vid="en"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg>Video tour (English)</a>
-        <a href="#videos" data-vid="pt" lang="pt-BR"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg>Vídeo (português)</a>
+        <a class="video" href="#videos" data-vid="en"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg>Video tour (English)</a>
+        <a class="video" href="#videos" data-vid="pt" lang="pt-BR"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg>Vídeo (português)</a>
       </nav>
     </div>
     <div class="plate" aria-label="Test rig nameplate">
@@ -266,7 +275,7 @@ details[open] summary::before{transform:rotate(45deg)}
     </div>
     <div class="btn-row">
       <button class="btn primary" id="resample" type="button">New sample</button>
-      <button class="btn" id="listen" type="button" aria-pressed="false">Listen</button>
+      <button class="btn sound-btn" id="listen" type="button" aria-pressed="false"><svg class="ic ic-off" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3.2L10.5 4v12l-4.3-3.5H3z" fill="currentColor"/><path d="M13.5 7.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><svg class="ic ic-on" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3.2L10.5 4v12l-4.3-3.5H3z" fill="currentColor"/><path d="M13.2 7.2a4 4 0 0 1 0 5.6M15.6 5a7.2 7.2 0 0 1 0 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><span>Listen</span></button>
     </div>
     <div class="field sound" id="sndField" hidden>
       <div class="row"><label for="vol">Volume</label><output id="volOut" for="vol">70%</output></div>
@@ -277,6 +286,7 @@ details[open] summary::before{transform:rotate(45deg)}
       </div>
       <p class="hint src-now" id="sndSrc" aria-live="polite"></p>
       <p class="hint">You hear the horizontal drive-end accelerometer at its own 12.8 kHz sampling rate: what a stethoscope on the bearing housing would pick up, not the airborne noise of the fan. Use headphones: shaft tones of 15 to 50 Hz hardly come out of phone speakers.</p>
+      <p class="hint">Speed changes the sound in two ways: it gets louder, and the gear-mesh whine, at 29 times the shaft speed, rises in pitch (about 480 Hz at 1000 rpm, 960 Hz at 2000, 1450 Hz at 3000), as in the real recordings. The steady hiss around 1.9 kHz is the housing's own resonance, so it stays put. The brake load barely changes the sound: it only slows the shaft by the slip, 1 to 3 percent. A stopped or finished profile is silent until you change something.</p>
       <p class="hint" id="hintSynth">Bearing defects are easy to hear as a harsh, ticking roar that follows the speed. In this simulator, calibrated on the real recordings, a bent shaft, eccentricity, and broken bars add only small tones under the gearbox and broadband noise, so they barely change the sound; the spectra and the network still find them.</p>
       <p class="hint" id="hintReal" hidden>Four seconds of the same sensor from the MCC5-THU files (torque profile, 20 Nm brake, 14 to 18 s), for the healthy motor and the mechanical faults, at the speed nearest to the setpoint: 1000, 2000, or 3000 rpm. Each fault was recorded in its own session, so loudness also reflects the mounting and the day: the ball defect, the bent shaft, and the eccentricity are quieter than the healthy motor, and the outer-race file at 3000 rpm, recorded weeks later, is eight times louder than the rest. Listen for the character of the sound, not its level.</p>
     </div>
@@ -496,7 +506,7 @@ var MCU = {{TARGETS_JSON}};
   }
   var faultItems = MODEL.class_names.map(function (k, i) { return { value: i, label: MODEL.class_labels[i], group: GROUP_LABEL[MODEL.class_groups[i]] || MODEL.class_groups[i] }; });
   var selF = makePicker($("fault"), "faultLbl", faultItems, MODEL.class_names.indexOf("bearing_inner_H"), function (v) {
-    state.fault = +v; $("faultDesc").textContent = MODEL.class_descriptions[state.fault]; updateRig(); if (!state.playing) schedule();
+    SND.hold = false; state.fault = +v; $("faultDesc").textContent = MODEL.class_descriptions[state.fault]; updateRig(); if (!state.playing) schedule();
   });
   state.fault = +selF.value;
   var condItems = CONDS.map(function (c, i) { return { value: i, label: c.label, group: c.fam === "torque_circulation" ? "Constant speed, torque profile" : "Constant torque, speed profile" }; });
@@ -506,9 +516,9 @@ var MCU = {{TARGETS_JSON}};
   function fmtT() { $("torqueOut").value = state.torque + " Nm"; }
   var debounce = null;
   function schedule() { if (debounce) clearTimeout(debounce); debounce = setTimeout(runWindow, 60); }
-  $("rpm").addEventListener("input", function (e) { state.rpm = +e.target.value; fmtRpm(); if (!state.playing) schedule(); });
-  $("torque").addEventListener("input", function (e) { state.torque = +e.target.value; fmtT(); if (!state.playing) schedule(); });
-  $("resample").addEventListener("click", function () { state.seed = (state.seed * 7919 + 13) % 2147483647; state.variation = MotorSynth.sampleVariation(MotorSynth.RNG(state.seed)); runWindow(); });
+  $("rpm").addEventListener("input", function (e) { SND.hold = false; state.rpm = +e.target.value; fmtRpm(); if (!state.playing) schedule(); });
+  $("torque").addEventListener("input", function (e) { SND.hold = false; state.torque = +e.target.value; fmtT(); if (!state.playing) schedule(); });
+  $("resample").addEventListener("click", function () { SND.hold = false; state.seed = (state.seed * 7919 + 13) % 2147483647; state.variation = MotorSynth.sampleVariation(MotorSynth.RNG(state.seed)); runWindow(); });
   $("play").addEventListener("click", function () { if (state.playing) pause(); else play(); });
   $("stop").addEventListener("click", resetProfile);
   $("faultDesc").textContent = MODEL.class_descriptions[state.fault];
@@ -893,7 +903,7 @@ var MCU = {{TARGETS_JSON}};
   // over the old one. During "Run profile" each step plays a short slice of its window back to back.
   // The level is fixed in g, so louder vibration sounds louder; a limiter catches the rare peaks.
   // "Real recording" loops 4 s of the same sensor from the MCC5-THU files (demo/sounds, fetched on demand).
-  var SND = { ctx: null, master: null, on: false, cur: null, chunks: [], lastChunk: 0, mode: "synth", realKey: undefined, cache: {} };
+  var SND = { hold: false, ctx: null, master: null, on: false, cur: null, chunks: [], lastChunk: 0, mode: "synth", realKey: undefined, cache: {} };
   var REAL = {{REAL_JSON}};
   var SND_GAIN = 0.1, SND_XF = 0.15, SND_CHUNK_XF = 0.05;
   function sndArray(x, n) {                 // sensor volts -> g * SND_GAIN, DC removed
@@ -972,7 +982,7 @@ var MCU = {{TARGETS_JSON}};
     });
   }
   function sndLoop(X) {
-    if (!SND.on) return;
+    if (!SND.on || SND.hold) return;
     if (SND.mode === "real") { sndReal(); return; }
     if (!X) return;
     synthCaption();
@@ -1013,11 +1023,11 @@ var MCU = {{TARGETS_JSON}};
         if (document.hidden) SND.ctx.suspend(); else if (SND.on) SND.ctx.resume();
       });
     }
-    SND.ctx.resume(); sndVolume(); SND.realKey = undefined;
+    SND.ctx.resume(); sndVolume(); SND.realKey = undefined; SND.hold = false;
     if (SND.mode === "real") sndReal(); else if (!state.playing && state.last) sndLoop(state.last.X);
   });
   function sndMode(m) {
-    SND.mode = m; SND.realKey = undefined;
+    SND.mode = m; SND.realKey = undefined; SND.hold = false;
     $("srcSynth").setAttribute("aria-pressed", String(m === "synth")); $("srcReal").setAttribute("aria-pressed", String(m === "real"));
     $("hintSynth").hidden = m !== "synth"; $("hintReal").hidden = m !== "real";
     if (!SND.on) return;
@@ -1075,6 +1085,7 @@ var MCU = {{TARGETS_JSON}};
   function condPoint(c, u) { return MotorSynth.profilePoint(c.fam, c.rpm, c.T, u); }
   var HOP_S = N / 2 / FS, RUN_S = 90;
   function play() {
+    SND.hold = false;
     if (!state.tl || state.tl.done) {
       var c = CONDS[+selC.value];
       state.tl = { cond: c, k: 0, items: [], done: false, truth: state.fault,
@@ -1084,7 +1095,7 @@ var MCU = {{TARGETS_JSON}};
     selF.disabled = true; $("rpm").disabled = true; $("torque").disabled = true;
     step();
   }
-  function pause() { state.playing = false; if (state.timer) clearTimeout(state.timer); SND.lastChunk = 0; if (state.last && !state.lastSkipped) sndLoop(state.last.X); else sndSilence(); $("play").textContent = state.tl && !state.tl.done ? "Resume" : "Run profile"; $("play").setAttribute("aria-pressed", "false"); }
+  function pause() { state.playing = false; if (state.timer) clearTimeout(state.timer); SND.lastChunk = 0; SND.hold = true; sndSilence(); /* a stopped test is silent until the next change */ $("play").textContent = state.tl && !state.tl.done ? "Resume" : "Run profile"; $("play").setAttribute("aria-pressed", "false"); }
   function resetProfile() { pause(); state.tl = null; $("stop").disabled = true; $("play").textContent = "Run profile"; selF.disabled = false; $("rpm").disabled = false; $("torque").disabled = false; $("tlSub").textContent = "Press “Run profile” to play a full operating profile"; drawTimeline(); runWindow(); }
   function step() {
     var tl = state.tl; if (!state.playing || tl.done) return;
