@@ -1,0 +1,5 @@
+# GitHub Pages (Jekyll): the two video guides are published as PDFs;
+# their Markdown sources carry front matter Jekyll cannot parse.
+exclude:
+  - video/how-the-video-was-made.md
+  - video/como-o-video-e-gerado.md
