@@ -57,8 +57,8 @@ a{color:var(--accent)}
 .wrap{max-width:1280px;margin:0 auto;padding:20px 24px 48px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
 
 /* controls */
-.controls{position:sticky;top:16px;display:flex;flex-direction:column;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px}
-@media (max-width:900px){.wrap{grid-template-columns:1fr}.controls{position:static;top:auto}}
+.controls{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}.controls{position:static;top:auto;max-height:none;overflow:visible}}
 @media (max-width:560px){.wrap{padding:14px 12px 40px}.plate{grid-template-columns:repeat(2,auto)}}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:12.5px;font-weight:500;color:var(--ink-2)}
@@ -75,6 +75,8 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:2px 0}
 .btn-row .btn{flex:1}
 .hint{font-size:12.5px;color:var(--ink-2);margin:0}
 .field.sound .hint{margin-top:6px}
+.snd-notes summary{font-size:12.5px;margin-top:4px}
+.snd-notes[open] summary{margin-bottom:2px}
 .field[hidden]{display:none}
 .btn.sound-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#FFC929;color:#2B2100;border-color:#E5AE00;font-weight:600}
 .btn.sound-btn:hover{background:#FFD45A}
@@ -285,10 +287,13 @@ details[open] summary::before{transform:rotate(45deg)}
         <button class="btn" id="srcReal" type="button" aria-pressed="false">Real recording</button>
       </div>
       <p class="hint src-now" id="sndSrc" aria-live="polite"></p>
+      <details class="snd-notes">
+        <summary>About the sound: what you hear, speed, load, real files</summary>
       <p class="hint">You hear the horizontal drive-end accelerometer at its own 12.8 kHz sampling rate: what a stethoscope on the bearing housing would pick up, not the airborne noise of the fan. Use headphones: shaft tones of 15 to 50 Hz hardly come out of phone speakers.</p>
       <p class="hint">Speed changes the sound in two ways: it gets louder, and the gear-mesh whine, at 29 times the shaft speed, rises in pitch (about 480 Hz at 1000 rpm, 960 Hz at 2000, 1450 Hz at 3000), as in the real recordings. The steady hiss around 1.9 kHz is the housing's own resonance, so it stays put. The brake load barely changes the sound: it only slows the shaft by the slip, 1 to 3 percent. A stopped or finished profile is silent until you change something.</p>
       <p class="hint" id="hintSynth">Bearing defects are easy to hear as a harsh, ticking roar that follows the speed. In this simulator, calibrated on the real recordings, a bent shaft, eccentricity, and broken bars add only small tones under the gearbox and broadband noise, so they barely change the sound; the spectra and the network still find them.</p>
       <p class="hint" id="hintReal" hidden>Four seconds of the same sensor from the MCC5-THU files (torque profile, 20 Nm brake, 14 to 18 s), for the healthy motor and the mechanical faults, at the speed nearest to the setpoint: 1000, 2000, or 3000 rpm. Each fault was recorded in its own session, so loudness also reflects the mounting and the day: the ball defect, the bent shaft, and the eccentricity are quieter than the healthy motor, and the outer-race file at 3000 rpm, recorded weeks later, is eight times louder than the rest. Listen for the character of the sound, not its level.</p>
+      </details>
     </div>
     <p class="hint">The speed is the drive setpoint; the shaft runs slightly slower, by the slip. The brake load is the 20 or 40 Nm of the dataset file names; through the gearbox the motor shaft sees 0.7 to 6 Nm. Each sample draws a new run: sensor gains, mounting, inherent asymmetries, and fault severity jitter change, the way one recording differs from the next.</p>
     <div class="divider"></div>
